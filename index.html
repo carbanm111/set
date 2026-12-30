@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en" style="--fs: 20px;">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wil And The Noise Set List</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--panel:#0b0b0b;--tx:#ece6d8;--dim:#8b99a8;--ch:#f2b84b;--cue:#7fe0d4;--cuebg:#112b2b;--line:#262626;--danger:#f87171;--drawer-w:380px;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--bg:#eef1f4;--panel:#fff;--tx:#1b2430;--dim:#6b7785;--ch:#a85a00;--cue:#0b6b63;--cuebg:#d9efec;--line:#cfd6de;--danger:#b91c1c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Archivo,system-ui,sans-serif;padding-bottom:110px;transition:padding-right 180ms ease}
+body.wtune-open{padding-right:var(--drawer-w)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--panel);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--panel);border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;padding:8px 12px}
+header select{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:6px}
+#status{font-size:13px;color:var(--cue);min-width:0;flex:0 1 40%;text-align:right}
+button{font:inherit;font-size:18px;min-width:48px;height:48px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--tx);cursor:pointer}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--cue);outline-offset:2px}
+button.go{background:var(--cue);color:var(--bg);border-color:var(--cue);min-width:84px;font-weight:800}
+button:disabled{opacity:0.55;cursor:wait}
+.song{min-height:100vh;padding:28px 16px 45vh;max-width:900px;margin:0 auto;border-bottom:1px solid var(--line)}
+.song-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.song h2{font-weight:800;font-size:clamp(28px,6vw,48px);line-height:1.1;margin:0}
+.ug-actions-inline{display:flex;align-items:center;gap:8px;flex-shrink:0;padding-top:6px}
+.ug-ref{font-size:13px;color:var(--dim);text-decoration:underline;padding:6px 8px}
+.del-ug{font-size:13px;min-width:0;height:32px;padding:0 10px;border-radius:6px;color:var(--danger);border-color:var(--danger);background:transparent}
+.del-ug:hover{background:var(--danger);color:var(--bg)}
+.cue{display:inline-block;background:var(--cuebg);color:var(--cue);padding:8px 12px;border-radius:6px;font-size:clamp(16px,3vw,22px);margin-bottom:18px}
+.body{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;white-space:pre;overflow-x:auto;line-height:1.5;font-size:var(--fs,20px)}
+.body .c{color:var(--ch);font-weight:700}.body .t{color:var(--dim)}
+.know{color:var(--dim);font-size:22px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--panel);border-top:1px solid var(--line);display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));transition:right 180ms ease}
+body.wtune-open .bar{right:var(--drawer-w)}
+.bar span{min-width:42px;text-align:center;font-size:14px;color:var(--dim)}
+#imp{max-width:700px;margin:0 auto;padding:24px 16px}
+#imp textarea{width:100%;height:260px;font:14px "JetBrains Mono",monospace;background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:10px}
+#imp p{line-height:1.5}
+.link{background:none;border:0;color:var(--dim);font-size:13px;min-width:0;height:auto;text-decoration:underline;padding:4px 6px}
+
+/* UG Modal */
+#ug-modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,0.75);display:none;align-items:center;justify-content:center;padding:16px}
+#ug-modal.open{display:flex}
+.ug-box{background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:12px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;padding:20px}
+.ug-box h3{margin:0 0 6px;font-size:22px}
+.ug-box label{display:block;font-size:13px;color:var(--dim);margin:12px 0 4px}
+.ug-box input,.ug-box select,.ug-box textarea{width:100%;font-family:inherit;font-size:15px;padding:10px;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:6px}
+.ug-box textarea{font-family:"JetBrains Mono",monospace;font-size:13px;height:140px;resize:vertical}
+.ug-btn-sm{font-size:15px;height:42px;padding:0 14px;min-width:auto}
+.ug-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.ug-hint{font-size:13px;color:var(--dim);margin:4px 0 0;line-height:1.4}
+.ug-err{font-size:13px;color:var(--danger);margin:8px 0 0;line-height:1.4}
+#ug-fallback{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+
+/* Translucent WTune Right Drawer (no backdrop blur so lyrics stay crisp) */
+#wtune-drawer{
+  position:fixed;top:env(safe-area-inset-top,0px);right:0;bottom:0;z-index:25;
+  width:min(var(--drawer-w),100vw);display:none;flex-direction:column;
+  background:rgba(15,18,24,0.74);border-left:1px solid rgba(255,255,255,0.16);
+  box-shadow:-12px 0 36px rgba(0,0,0,0.45);pointer-events:auto
+}
+#wtune-drawer.open{display:flex}
+.pedal{
+  --t-led-off:#2a2f3a;--t-green:#22e584;--t-amber:#f5b727;--t-red:#ff4d4f;--t-text:#eef2f7;--t-muted:#b5c0cf;
+  flex:1;overflow-y:auto;padding:16px;color:var(--t-text);-webkit-tap-highlight-color:transparent
+}
+.pedal .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pedal .brand{font-weight:800;letter-spacing:.12em;font-size:13px;color:var(--t-muted)}
+.pedal .top-right{display:flex;align-items:center;gap:8px}
+.pedal select,.pedal button.pill{
+  background:rgba(18,21,27,0.78);color:var(--t-text);border:1px solid rgba(255,255,255,0.16);
+  border-radius:10px;padding:7px 9px;font-size:12px;height:auto;min-width:0;cursor:pointer
+}
+.pedal button.wtune-close{
+  background:rgba(18,21,27,0.78);color:var(--t-text);border:1px solid rgba(255,255,255,0.18);
+  border-radius:10px;width:34px;height:34px;min-width:34px;font-size:18px;line-height:1;padding:0;cursor:pointer
+}
+.pedal .meter{
+  margin-top:12px;background:rgba(12,14,18,0.62);border-radius:16px;padding:14px 14px 12px;
+  border:1px solid rgba(255,255,255,0.1);text-align:center
+}
+.pedal .readout{display:flex;align-items:baseline;justify-content:center;gap:10px}
+.pedal .note{font-size:56px;font-weight:800;line-height:1;letter-spacing:-2px;transition:color 140ms linear}
+.pedal .octave{font-size:20px;font-weight:700;color:var(--t-muted)}
+.pedal .cents{margin-top:4px;font-size:13px;color:var(--t-muted);font-variant-numeric:tabular-nums}
+.pedal .graph-wrap{
+  margin-top:12px;position:relative;border-radius:12px;overflow:hidden;
+  background:rgba(8,10,13,0.68);border:1px solid rgba(255,255,255,0.08)
+}
+#pitchGraph{display:block;width:100%;height:140px}
+.pedal .bars{margin-top:10px;display:grid;grid-template-columns:repeat(21,1fr);gap:3px;height:14px}
+.pedal .bar{background:var(--t-led-off);border-radius:3px;transition:background 90ms linear}
+.pedal .bar.on.amber{background:var(--t-amber);box-shadow:0 0 8px var(--t-amber)}
+.pedal .bar.on.green{background:var(--t-green);box-shadow:0 0 10px var(--t-green)}
+.pedal .bar.on.red{background:var(--t-red);box-shadow:0 0 8px var(--t-red)}
+.pedal .lvl-wrap{margin-top:10px;height:6px;background:rgba(26,31,40,0.85);border-radius:999px;overflow:hidden}
+.pedal .lvl{height:100%;width:0%;background:var(--t-green);transition:width 70ms linear}
+.pedal .status{margin-top:8px;font-size:12px;color:var(--t-muted);min-height:16px;word-break:break-word}
+.pedal .controls{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pedal .footswitch{
+  margin-top:14px;width:100%;padding:16px;height:auto;border-radius:16px;
+  border:1px solid rgba(255,255,255,0.22);background:linear-gradient(180deg,rgba(42,48,60,0.82),rgba(27,31,39,0.86));
+  color:var(--t-text);font-size:15px;font-weight:700;letter-spacing:.08em;cursor:pointer
+}
+.pedal .footswitch.active{border-color:var(--t-green);box-shadow:inset 0 0 0 1px rgba(34,229,132,.4)}
+@media (max-width:760px){
+  body.wtune-open{padding-right:0}
+  body.wtune-open .bar{right:0}
+  #wtune-drawer{width:min(340px,88vw)}
+}
+</style>
+</head>
+<body>
+<div id="app"><p style="padding:24px 16px;color:var(--dim)">Loading songs.txt…</p></div>
+
+<div id="ug-modal" role="dialog" aria-modal="true" aria-labelledby="ug-heading">
+  <div class="ug-box">
+    <h3 id="ug-heading">Add Ultimate Guitar Link</h3>
+    <label for="ug-url">Ultimate Guitar URL</label>
+    <input type="url" id="ug-url" placeholder="https://tabs.ultimate-guitar.com/tab/...">
+    <p class="ug-hint" id="ug-parsed-info"></p>
+
+    <label for="ug-target">Placement</label>
+    <select id="ug-target">
+      <option value="__new__">+ Add as new song at end of setlist</option>
+    </select>
+
+    <label for="ug-title">Song Title</label>
+    <input type="text" id="ug-title" placeholder="Auto-detected from URL">
+
+    <label for="ug-cue">Cue / Tempo Note (optional)</label>
+    <input type="text" id="ug-cue" placeholder="e.g., 4/4, punkish, come in after 1 measure">
+
+    <div id="ug-err" class="ug-err"></div>
+
+    <div id="ug-fallback">
+      <label for="ug-body">UG blocked auto-fetch — paste copied tab text here</label>
+      <textarea id="ug-body" placeholder="Paste copied chords/lyrics here..."></textarea>
+    </div>
+
+    <div class="ug-actions">
+      <button type="button" class="ug-btn-sm" id="ug-cancel">Cancel</button>
+      <button type="button" class="go ug-btn-sm" id="ug-save">Pull &amp; Add</button>
+    </div>
+  </div>
+</div>
+
+<aside id="wtune-drawer" aria-label="WTune Chromatic Pedal Tuner">
+  <main class="pedal">
+    <div class="top">
+      <div class="brand">WTUNE // CHROMATIC</div>
+      <div class="top-right">
+        <select id="a4" aria-label="A4 calibration">
+          <option value="432">A4 432 Hz</option>
+          <option value="440" selected>A4 440 Hz</option>
+          <option value="442">A4 442 Hz</option>
+          <option value="444">A4 444 Hz</option>
+        </select>
+        <button type="button" class="wtune-close" id="wtune-close" aria-label="Close WTune">×</button>
+      </div>
+    </div>
+
+    <section class="meter">
+      <div class="readout">
+        <div class="note" id="t-note">--</div>
+        <div class="octave" id="t-octave"></div>
+      </div>
+      <div class="cents" id="t-cents">0.0 Hz · 0¢</div>
+
+      <div class="graph-wrap">
+        <canvas id="pitchGraph"></canvas>
+      </div>
+
+      <div class="bars" id="t-bars"></div>
+      <div class="lvl-wrap"><div class="lvl" id="t-lvl"></div></div>
+      <div class="status" id="t-status">Tap footswitch to enable mic</div>
+    </section>
+
+    <div class="controls">
+      <button class="pill" id="flatBtn" type="button">Pitch Shift: 0♭</button>
+      <button class="pill" id="toneBtn" type="button">Ref Tone: OFF</button>
+    </div>
+
+    <button class="footswitch" id="powerBtn" type="button">MIC OFF — TAP TO TUNE</button>
+  </main>
+</aside>
+
+<script>
+const KEY = "sa-setlist-v1";
+const SONGS_URL = "./songs.txt";
+const DIVIDER_RE = /^[ \t]*_{4,}[ \t]*$/gm;
+const UG_RE = /^https?:\/\/(?:tabs\.)?ultimate-guitar\.com\/tab\/[^\s]+$/i;
+const CH = /^\(?(N\.C\.?|[A-G][#b]?(maj|min|dim|aug|sus|m|M)?\d*(add\d+)?(\/[A-G][#b]?\d*)?|x\d+|\||%)\)?$/;
+
+const $ = (s) => document.querySelector(s);
+const S = { songs: [], play: false, speed: 40, fs: 20, hold: 0, acc: 0, last: 0 };
+
+function ld(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function sv(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function clr(k) { try { localStorage.removeItem(k); } catch (e) {} }
+function norm(s) { return s.replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim().toLowerCase(); }
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function isChord(l) { const t = l.trim().split(/\s+/); return t[0] !== "" && t.every((x) => CH.test(x)); }
+
+function parseSongsTxt(raw) {
+  const normalized = raw.replace(/\r\n?/g, "\n");
+  DIVIDER_RE.lastIndex = 0;
+  const firstMatch = DIVIDER_RE.exec(normalized);
+  const body = firstMatch ? normalized.slice(firstMatch.index + firstMatch[0].length) : normalized;
+  const chunks = body.split(/^[ \t]*_{4,}[ \t]*$/gm).map((c) => c.trim()).filter(Boolean);
+
+  const songs = [];
+  const extraUgUrls = [];
+
+  for (const chunk of chunks) {
+    const lines = chunk.split("\n").map((l) => l.replace(/\s+$/g, ""));
+    let i = 0;
+    while (i < lines.length && !lines[i].trim()) i++;
+    if (i >= lines.length) continue;
+
+    const title = lines[i++].trim();
+    let cue = "";
+    while (i < lines.length && !lines[i].trim()) i++;
+
+    if (i < lines.length) {
+      const candidate = lines[i].trim();
+      const cueMatch = candidate.match(/^cue:\s*(.+)$/i);
+      if (cueMatch) {
+        cue = cueMatch[1].trim();
+        i++;
+      } else if (/^\(.*\)$/.test(candidate)) {
+        cue = candidate.slice(1, -1).trim();
+        i++;
+      }
+    }
+
+    const contentLines = [];
+    let ugUrl = "";
+    for (; i < lines.length; i++) {
+      const tr = lines[i].trim();
+      if (UG_RE.test(tr)) {
+        if (!ugUrl && contentLines.length === 0) ugUrl = tr;
+        else extraUgUrls.push(tr);
+      } else {
+        contentLines.push(lines[i]);
+      }
+    }
+    while (contentLines.length && !contentLines[0].trim()) contentLines.shift();
+    while (contentLines.length && !contentLines[contentLines.length - 1].trim()) contentLines.pop();
+
+    songs.push({ title, cue, lines: contentLines, ugUrl, hasUg: !!ugUrl });
+  }
+
+  return { songs, extraUgUrls };
+}
+
+function lineHtml(l) {
+  if (!l.trim()) return "\n";
+  if (/^\s*\[.*\]\s*$/.test(l)) return '<span class="t">' + esc(l) + "</span>\n";
+  if (isChord(l)) return '<span class="c">' + esc(l) + "</span>\n";
+  return esc(l) + "\n";
+}
+
+function parseUgUrl(url) {
+  try {
+    const u = new URL(url.trim());
+    if (!/ultimate-guitar\.com$/i.test(u.hostname)) return null;
+    const parts = u.pathname.split("/").filter(Boolean);
+    if (parts[0] === "tab" && parts.length >= 3) {
+      const toTitle = (str) => decodeURIComponent(str)
+        .replace(/[-_]+/g, " ")
+        .trim()
+        .replace(/\b\w/g, (c) => c.toUpperCase());
+      const artist = toTitle(parts[1]);
+      const slug = parts[2].replace(/-\d+$/, "").replace(/-(chords|tabs|ukulele|bass|power|guitar-pro|official|ver-\d+)$/gi, "");
+      return { artist, title: toTitle(slug), url: u.href };
+    }
+    return { artist: "", title: "", url: u.href };
+  } catch (e) {
+    return null;
+  }
+}
+
+function decodeUgContent(raw) {
+  const txt = document.createElement("textarea");
+  txt.innerHTML = raw;
+  const clean = txt.value.replace(/\r/g, "").replace(/\[\/?ch\]/gi, "").replace(/\[\/?tab\]/gi, "");
+  const lines = clean.split("\n").map((l) => l.replace(/\s+$/g, ""));
+  while (lines.length && !lines[0].trim()) lines.shift();
+  while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+  return lines;
+}
+
+function extractFromUgHtml(html) {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const storeEl = doc.querySelector(".js-store");
+  if (storeEl) {
+    const rawAttr = storeEl.getAttribute("data-content");
+    if (rawAttr) {
+      const data = JSON.parse(rawAttr);
+      const page = data?.store?.page?.data;
+      const wiki = page?.tab_view?.wiki_tab;
+      if (wiki?.content) {
+        const meta = page.tab_view.meta || {};
+        const tabInfo = page.tab || {};
+        const cueParts = [];
+        if (meta.capo) cueParts.push("Capo " + meta.capo);
+        if (meta.tonality) cueParts.push("Key: " + meta.tonality);
+        return {
+          title: tabInfo.song_name || "",
+          artist: tabInfo.artist_name || "",
+          cue: cueParts.join(", "),
+          lines: decodeUgContent(wiki.content)
+        };
+      }
+    }
+  }
+  const m = html.match(/"wiki_tab"\s*:\s*\{[\s\S]*?"content"\s*:\s*"((?:\\.|[^"\\])*)"/);
+  if (m && m[1]) {
+    return { title: "", artist: "", cue: "", lines: decodeUgContent(JSON.parse('"' + m[1] + '"')) };
+  }
+  throw new Error("Could not parse UG page");
+}
+
+async function fetchUgTab(url) {
+  const proxies = [
+    (u) => "https://api.allorigins.win/raw?url=" + encodeURIComponent(u),
+    (u) => "https://corsproxy.io/?" + encodeURIComponent(u),
+    (u) => "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(u)
+  ];
+  for (const makeUrl of proxies) {
+    try {
+      const res = await fetch(makeUrl(url));
+      if (!res.ok) continue;
+      const html = await res.text();
+      if (html && html.length > 500) return extractFromUgHtml(html);
+    } catch (e) {}
+  }
+  throw new Error("Proxy blocked by UG");
+}
+
+async function resolveSongsTxtUgLinks(parsed) {
+  const songs = parsed.songs;
+  let updated = false;
+
+  for (let i = 0; i < songs.length; i++) {
+    if (songs[i].ugUrl && !songs[i].lines.length) {
+      status("Pulling UG: " + songs[i].title + "…");
+      try {
+        const fetched = await fetchUgTab(songs[i].ugUrl);
+        songs[i].lines = fetched.lines;
+        if (!songs[i].cue && fetched.cue) songs[i].cue = fetched.cue;
+        updated = true;
+      } catch (e) {}
+    }
+  }
+
+  for (const u of parsed.extraUgUrls) {
+    const info = parseUgUrl(u);
+    const label = info?.title || "UG link";
+    status("Pulling UG: " + label + "…");
+    try {
+      const f = await fetchUgTab(u);
+      const title = f.title
+        ? (f.artist ? `${f.title} (${f.artist})` : f.title)
+        : (info?.title ? (info.artist ? `${info.title} (${info.artist})` : info.title) : "UG Song");
+      songs.push({ title, cue: f.cue || "", lines: f.lines, ugUrl: u, addedViaUg: true, hasUg: true });
+      updated = true;
+    } catch (e) {
+      if (info?.title) {
+        const fallbackTitle = info.artist ? `${info.title} (${info.artist})` : info.title;
+        songs.push({ title: fallbackTitle, cue: "", lines: [], ugUrl: u, addedViaUg: true, hasUg: true });
+        updated = true;
+      }
+    }
+  }
+
+  if (updated) {
+    sv(KEY, JSON.stringify(songs));
+    start(songs, "");
+  }
+}
+
+function openUgModal() {
+  stop("Paused");
+  const sel = $("#ug-target");
+  sel.innerHTML = '<option value="__new__">+ Add as new song at end of setlist</option>' +
+    S.songs.map((s, i) => `<option value="${i}">Replace #${i + 1}: ${esc(s.title)}${s.lines.length ? "" : " (empty)"}</option>`).join("");
+  $("#ug-url").value = ""; $("#ug-title").value = ""; $("#ug-cue").value = ""; $("#ug-body").value = "";
+  $("#ug-parsed-info").textContent = ""; $("#ug-err").textContent = "";
+  $("#ug-fallback").style.display = "none";
+  $("#ug-save").disabled = false; $("#ug-save").textContent = "Pull & Add";
+  $("#ug-modal").classList.add("open");
+  $("#ug-url").focus();
+}
+
+function closeUgModal() { $("#ug-modal").classList.remove("open"); }
+
+function deleteUgSong(idx) {
+  const song = S.songs[idx];
+  if (!song || !confirm(`Remove "${song.title}"?`)) return;
+  if (song.addedViaUg) S.songs.splice(idx, 1);
+  else { S.songs[idx].lines = []; delete S.songs[idx].ugUrl; delete S.songs[idx].hasUg; }
+  sv(KEY, JSON.stringify(S.songs));
+  start(S.songs, "");
+  goTo(Math.min(idx, S.songs.length - 1));
+}
+
+$("#ug-url").addEventListener("input", function () {
+  const info = parseUgUrl(this.value);
+  const hint = $("#ug-parsed-info");
+  $("#ug-err").textContent = "";
+  if (!info) { hint.textContent = ""; return; }
+  if (info.title) {
+    hint.textContent = `Detected: "${info.title}"${info.artist ? " by " + info.artist : ""}`;
+    const nTitle = norm(info.title);
+    const matchIdx = S.songs.findIndex((s) => {
+      const sNorm = norm(s.title);
+      return sNorm === nTitle || sNorm.includes(nTitle) || nTitle.includes(sNorm.replace(/\s*\(.*?\)\s*/g, ""));
+    });
+    if (matchIdx >= 0) {
+      $("#ug-target").value = String(matchIdx);
+      $("#ug-title").value = S.songs[matchIdx].title;
+      if (S.songs[matchIdx].cue) $("#ug-cue").value = S.songs[matchIdx].cue;
+    } else {
+      $("#ug-target").value = "__new__";
+      $("#ug-title").value = info.artist ? `${info.title} (${info.artist})` : info.title;
+    }
+  }
+});
+
+$("#ug-cancel").onclick = closeUgModal;
+$("#ug-modal").addEventListener("click", function (e) { if (e.target === this) closeUgModal(); });
+
+$("#ug-save").onclick = async function () {
+  const url = $("#ug-url").value.trim();
+  const fallbackText = $("#ug-body").value.trim();
+  const btn = $("#ug-save"), errEl = $("#ug-err");
+  errEl.textContent = "";
+  if (!url && !fallbackText) { errEl.textContent = "Paste an Ultimate Guitar URL first."; return; }
+
+  let fetched = null;
+  if (fallbackText) {
+    fetched = { title: "", artist: "", cue: "", lines: decodeUgContent(fallbackText) };
+  } else {
+    btn.disabled = true; btn.textContent = "Pulling…";
+    try {
+      fetched = await fetchUgTab(url);
+    } catch (e) {
+      btn.disabled = false; btn.textContent = "Save";
+      errEl.textContent = "UG blocked automatic browser pull. Open the link, copy the chords, and paste below:";
+      $("#ug-fallback").style.display = "block";
+      $("#ug-body").focus();
+      return;
+    }
+  }
+  btn.disabled = false; btn.textContent = "Pull & Add";
+
+  const title = $("#ug-title").value.trim() || (fetched.title ? (fetched.artist ? `${fetched.title} (${fetched.artist})` : fetched.title) : "UG Song");
+  const cue = $("#ug-cue").value.trim() || fetched.cue || "";
+  const target = $("#ug-target").value;
+  let jumpIdx = 0;
+
+  if (target === "__new__") {
+    S.songs.push({ title, cue, lines: fetched.lines, ugUrl: url, addedViaUg: true, hasUg: true });
+    jumpIdx = S.songs.length - 1;
+  } else {
+    jumpIdx = +target;
+    S.songs[jumpIdx] = {
+      title,
+      cue: cue || S.songs[jumpIdx].cue,
+      lines: fetched.lines,
+      ugUrl: url || S.songs[jumpIdx].ugUrl,
+      addedViaUg: S.songs[jumpIdx].addedViaUg || false,
+      hasUg: true
+    };
+  }
+  sv(KEY, JSON.stringify(S.songs));
+  closeUgModal();
+  start(S.songs, "");
+  goTo(jumpIdx);
+  status(`Added "${title}"`);
+};
+
+function start(songs, warn) {
+  S.songs = songs;
+  S.speed = +ld("speed") || 40;
+  S.fs = +ld("fs") || 20;
+
+  const opts = songs.map((s, i) => `<option value="${i}">${i + 1}. ${esc(s.title)}</option>`).join("");
+  const secs = songs.map((s, i) => {
+    const body = s.lines && s.lines.length ? s.lines.map(lineHtml).join("") : "";
+    let ugControls = "";
+    if (s.hasUg || s.addedViaUg || s.ugUrl) {
+      const linkHtml = s.ugUrl ? `<a class="ug-ref" href="${esc(s.ugUrl)}" target="_blank" rel="noopener">UG ↗</a>` : "";
+      const delLabel = s.addedViaUg ? "Delete" : "Clear UG";
+      ugControls = `<div class="ug-actions-inline">${linkHtml}<button type="button" class="del-ug" data-idx="${i}">${delLabel}</button></div>`;
+    }
+    return `<section class="song" id="s${i}"><div class="song-head"><h2>${esc(s.title)}</h2>${ugControls}</div>`
+      + (s.cue ? `<div class="cue">${esc(s.cue)}</div>` : "")
+      + (body ? `<div class="body">${body}</div>` : `<div class="know">${i < 6 ? "You know this." : "—"}</div>`)
+      + `<div class="end"></div></section>`;
+  }).join("");
+
+  $("#app").innerHTML =
+    `<header><select id="sel" aria-label="Jump to song">${opts}</select><div id="status" role="status"></div></header>`
+    + (warn ? `<p style="padding:8px 16px;color:var(--ch)">${esc(warn)}</p>` : "")
+    + secs
+    + `<div class="bar"><button id="prev" aria-label="Previous song">⏮</button><button id="pp" class="go">Play</button><button id="next" aria-label="Next song">⏭</button>`
+    + `<button id="sd" aria-label="Slower">−</button><span id="sp"></span><button id="su" aria-label="Faster">+</button>`
+    + `<button id="fd" aria-label="Smaller text">A−</button><button id="fu" aria-label="Larger text">A+</button><button id="th" aria-label="Toggle light or dark">◐</button>`
+    + `<button class="link" id="open-wtune">WTune</button><button class="link" id="add-ug">+ UG Link</button><button class="link" id="reload-txt">Reload txt</button></div>`;
+
+  document.documentElement.style.setProperty("--fs", S.fs + "px");
+  $("#sel").onchange = function () { goTo(+this.value); };
+  $("#pp").onclick = toggle;
+  $("#next").onclick = () => goTo(cur() + 1);
+  $("#prev").onclick = () => goTo(cur() - 1);
+  $("#sd").onclick = () => spd(-5);
+  $("#su").onclick = () => spd(5);
+  $("#fd").onclick = () => fsz(-2);
+  $("#fu").onclick = () => fsz(2);
+  $("#th").onclick = () => {
+    const d = document.documentElement;
+    d.dataset.theme = d.dataset.theme === "light" ? "dark" : "light";
+  };
+  $("#open-wtune").onclick = toggleWtuneDrawer;
+  $("#add-ug").onclick = openUgModal;
+  $("#reload-txt").onclick = () => { clr(KEY); loadFromSongsTxt(); };
+  document.querySelectorAll(".del-ug").forEach((btn) => {
+    btn.onclick = () => deleteUgSong(+btn.getAttribute("data-idx"));
+  });
+  window.addEventListener("scroll", () => {
+    const i = cur(), sel = $("#sel");
+    if (sel && +sel.value !== i) sel.value = i;
+  }, { passive: true });
+  spd(0);
+  status("Loaded from songs.txt");
+}
+
+function cur() { let r = 0; for (let i = 0; i < S.songs.length; i++) { if (document.getElementById("s" + i).getBoundingClientRect().top <= innerHeight * 0.35) r = i; } return r; }
+function atEnd() { const e = document.getElementById("s" + cur()).querySelector(".end"); return e.getBoundingClientRect().top < innerHeight * 0.8; }
+function status(t) { const s = $("#status"); if (s) s.textContent = t; }
+function spd(d) { S.speed = Math.max(5, Math.min(200, S.speed + d)); sv("speed", S.speed); $("#sp").textContent = S.speed; }
+function fsz(d) { S.fs = Math.max(12, Math.min(48, S.fs + d)); sv("fs", S.fs); document.documentElement.style.setProperty("--fs", S.fs + "px"); }
+function goTo(i) { if (i < 0 || i >= S.songs.length) return; const el = document.getElementById("s" + i); scrollTo(0, el.getBoundingClientRect().top + scrollY - 64); $("#sel").value = i; }
+function stop(msg) { S.play = false; const p = $("#pp"); if (p) p.textContent = "Play"; if (msg) status(msg); }
+function run() { S.play = true; S.acc = 0; S.last = performance.now(); $("#pp").textContent = "Pause"; requestAnimationFrame(tick); }
+function toggle() {
+  if (S.play) { stop("Paused"); return; }
+  if (atEnd()) { const n = cur() + 1; if (n >= S.songs.length) { status("Set complete"); return; } goTo(n); S.hold = performance.now() + 3000; run(); return; }
+  S.hold = 0; run();
+}
+function tick(t) {
+  if (!S.play) return;
+  if (S.hold > t) { status("Starting in " + Math.ceil((S.hold - t) / 1000) + "…"); S.last = t; requestAnimationFrame(tick); return; }
+  const dt = t - S.last; S.last = t; S.acc += S.speed * dt / 1000;
+  const n = Math.floor(S.acc); if (n > 0) { scrollBy(0, n); S.acc -= n; }
+  if (atEnd()) { const last = cur() >= S.songs.length - 1; stop(last ? "Set complete" : "End of song. Play for next"); return; }
+  status("Scrolling"); requestAnimationFrame(tick);
+}
+
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") {
+    if ($("#wtune-drawer").classList.contains("open")) { closeWtuneDrawer(); return; }
+    if ($("#ug-modal").classList.contains("open")) { closeUgModal(); return; }
+  }
+  if (!S.songs.length || $("#ug-modal").classList.contains("open") || /TEXTAREA|SELECT|INPUT/.test(e.target.tagName)) return;
+  const k = e.key;
+  if (k === " " || k === "Enter") { if (e.target.tagName === "BUTTON") return; e.preventDefault(); toggle(); }
+  else if (k === "ArrowRight" || k === "PageDown") { e.preventDefault(); goTo(cur() + 1); }
+  else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); goTo(cur() - 1); }
+  else if (k === "ArrowUp") { e.preventDefault(); spd(5); }
+  else if (k === "ArrowDown") { e.preventDefault(); spd(-5); }
+});
+
+/* WTune Chromatic Pedal Tuner */
+(function () {
+  const NOTES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+  const barsEl = document.getElementById("t-bars");
+  for (let i = 0; i < 21; i++) {
+    const d = document.createElement("div");
+    d.className = "bar";
+    barsEl.appendChild(d);
+  }
+  const bars = [...barsEl.children];
+
+  const drawer = document.getElementById("wtune-drawer");
+  const closeBtn = document.getElementById("wtune-close");
+  const noteEl = document.getElementById("t-note");
+  const octaveEl = document.getElementById("t-octave");
+  const centsEl = document.getElementById("t-cents");
+  const lvlEl = document.getElementById("t-lvl");
+  const statusEl = document.getElementById("t-status");
+  const powerBtn = document.getElementById("powerBtn");
+  const flatBtn = document.getElementById("flatBtn");
+  const toneBtn = document.getElementById("toneBtn");
+  const a4Sel = document.getElementById("a4");
+  const canvas = document.getElementById("pitchGraph");
+  const gctx = canvas.getContext("2d");
+
+  let ctx = null, stream = null, srcNode = null, analyser = null, keepAlive = null;
+  let rafId = null, running = false;
+  let flatSemitones = 0;
+  let refOsc = null, refGain = null;
+
+  const pitchWindow = [];
+  let smoothedCents = null, smoothedFreq = null;
+  let lockedNoteName = "--", lockedOctave = "";
+  let candidateNote = null, candidateCount = 0;
+  let lastValidTime = 0, lastFrameTime = 0;
+
+  const HOLD_MS = 550;
+  const HISTORY_LEN = 110;
+  const history = [];
+
+  function setStatus(msg) { statusEl.textContent = msg; }
+
+  function resizeCanvas() {
+    const dpr = Math.max(1, window.devicePixelRatio || 1);
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+    gctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener("resize", () => { resizeCanvas(); drawGraph(smoothedCents); });
+
+  function median(arr) {
+    const s = [...arr].sort((a, b) => a - b);
+    return s[Math.floor(s.length / 2)];
+  }
+
+  function colorForCents(c) {
+    const a = Math.abs(c);
+    if (a <= 4) return "#22e584";
+    if (a <= 15) return "#f5b727";
+    return "#ff4d4f";
+  }
+
+  function drawGraph(currentCents) {
+    const rect = canvas.getBoundingClientRect();
+    const w = rect.width, h = rect.height;
+    if (!w || !h) return;
+    gctx.clearRect(0, 0, w, h);
+
+    const cx = w / 2;
+    const mapX = (c) => cx + (Math.max(-50, Math.min(50, c)) / 50) * (w * 0.44);
+
+    const zoneW = (4 / 50) * (w * 0.44);
+    gctx.fillStyle = "rgba(34, 229, 132, 0.08)";
+    gctx.fillRect(cx - zoneW, 0, zoneW * 2, h);
+
+    [-50, -25, 0, 25, 50].forEach((val) => {
+      const x = mapX(val);
+      gctx.beginPath();
+      gctx.moveTo(x, 0);
+      gctx.lineTo(x, h);
+      gctx.strokeStyle = val === 0 ? "rgba(34, 229, 132, 0.45)" : "rgba(154, 164, 178, 0.13)";
+      gctx.lineWidth = val === 0 ? 1.5 : 1;
+      gctx.setLineDash(val === 0 ? [] : [4, 4]);
+      gctx.stroke();
+    });
+    gctx.setLineDash([]);
+
+    gctx.font = "10px ui-sans-serif, system-ui, sans-serif";
+    gctx.fillStyle = "rgba(154, 164, 178, 0.7)";
+    gctx.textAlign = "left";
+    gctx.fillText("♭ -50¢", 8, 13);
+    gctx.textAlign = "right";
+    gctx.fillText("+50¢ ♯", w - 8, 13);
+    gctx.textAlign = "center";
+    gctx.fillStyle = "rgba(34, 229, 132, 0.85)";
+    gctx.fillText("0¢", cx, 13);
+
+    const topY = 28;
+    const spanY = h - topY - 10;
+
+    const pts = [];
+    for (let i = history.length - 1; i >= 0; i--) {
+      const item = history[i];
+      if (item.cents === null) { pts.push(null); continue; }
+      const age = history.length - 1 - i;
+      const y = topY + (age / Math.max(1, HISTORY_LEN - 1)) * spanY;
+      const fade = Math.max(0, 1 - age / HISTORY_LEN);
+      pts.push({ x: mapX(item.cents), y, cents: item.cents, alpha: fade * item.alpha });
+    }
+
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i], p1 = pts[i + 1];
+      if (!p0 || !p1) continue;
+      const midX = (p0.x + p1.x) / 2, midY = (p0.y + p1.y) / 2;
+      gctx.beginPath();
+      gctx.moveTo(p0.x, p0.y);
+      gctx.quadraticCurveTo(p0.x, p0.y, midX, midY);
+      gctx.strokeStyle = colorForCents(p0.cents);
+      gctx.globalAlpha = p0.alpha * 0.8;
+      gctx.lineWidth = 3.2;
+      gctx.lineCap = "round";
+      gctx.stroke();
+    }
+    gctx.globalAlpha = 1;
+
+    if (currentCents !== null) {
+      const x = mapX(currentCents), col = colorForCents(currentCents);
+      gctx.beginPath(); gctx.arc(x, topY, 12, 0, Math.PI * 2); gctx.fillStyle = col + "33"; gctx.fill();
+      gctx.beginPath(); gctx.arc(x, topY, 6.5, 0, Math.PI * 2); gctx.fillStyle = col; gctx.fill();
+    } else {
+      gctx.beginPath(); gctx.arc(cx, topY, 4.5, 0, Math.PI * 2); gctx.fillStyle = "#2a2f3a"; gctx.fill();
+    }
+  }
+
+  async function openMicStream() {
+    const tries = [
+      { audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 } },
+      { audio: true }
+    ];
+    let lastErr;
+    for (const c of tries) {
+      try { return await navigator.mediaDevices.getUserMedia(c); }
+      catch (e) { lastErr = e; }
+    }
+    throw lastErr;
+  }
+
+  function autoCorrelate(buf, sampleRate) {
+    let rms = 0;
+    for (let i = 0; i < buf.length; i++) rms += buf[i] * buf[i];
+    rms = Math.sqrt(rms / buf.length);
+    lvlEl.style.width = Math.min(100, rms * 900) + "%";
+    if (rms < 0.008) return -1;
+
+    let r1 = 0, r2 = buf.length - 1;
+    const thres = 0.2;
+    for (let i = 0; i < buf.length / 2; i++) { if (Math.abs(buf[i]) < thres) { r1 = i; break; } }
+    for (let i = 1; i < buf.length / 2; i++) { if (Math.abs(buf[buf.length - i]) < thres) { r2 = buf.length - i; break; } }
+    if (r2 <= r1 + 32) return -1;
+
+    const slice = buf.slice(r1, r2);
+    const n = slice.length;
+    const c = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      let sum = 0;
+      for (let j = 0; j < n - i; j++) sum += slice[j] * slice[j + i];
+      c[i] = sum;
+    }
+
+    let d = 0;
+    while (d + 1 < n && c[d] > c[d + 1]) d++;
+
+    let maxVal = -1, maxPos = -1;
+    for (let i = d; i < n; i++) { if (c[i] > maxVal) { maxVal = c[i]; maxPos = i; } }
+    if (maxPos <= 0 || maxPos >= n - 1) return -1;
+
+    const x1 = c[maxPos - 1], x2 = c[maxPos], x3 = c[maxPos + 1];
+    const a = (x1 + x3 - 2 * x2) / 2;
+    const b = (x3 - x1) / 2;
+    const t0 = a !== 0 ? maxPos - b / (2 * a) : maxPos;
+
+    const freq = sampleRate / t0;
+    return (freq < 55 || freq > 1400) ? -1 : freq;
+  }
+
+  function updateUI(now, rawFreq) {
+    const dt = lastFrameTime ? Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000)) : 0.016;
+    lastFrameTime = now;
+
+    let activeCents = null, activeAlpha = 1;
+
+    if (rawFreq > 0) {
+      lastValidTime = now;
+      const a4 = Number(a4Sel.value);
+      const shiftedFreq = rawFreq * Math.pow(2, flatSemitones / 12);
+      const midi = 69 + 12 * Math.log2(shiftedFreq / a4);
+      const nearest = Math.round(midi);
+
+      pitchWindow.push(midi);
+      if (pitchWindow.length > 5) pitchWindow.shift();
+      const medMidi = median(pitchWindow);
+      const medNearest = Math.round(medMidi);
+      const medCents = (medMidi - medNearest) * 100;
+      const medNote = NOTES[((medNearest % 12) + 12) % 12];
+      const medOctave = String(Math.floor(medNearest / 12) - 1);
+
+      if (lockedNoteName === "--") {
+        lockedNoteName = medNote; lockedOctave = medOctave;
+        smoothedCents = medCents; smoothedFreq = shiftedFreq;
+      } else if (medNote !== lockedNoteName) {
+        if (candidateNote === medNote) candidateCount++;
+        else { candidateNote = medNote; candidateCount = 1; }
+        if (candidateCount >= 3) {
+          lockedNoteName = medNote; lockedOctave = medOctave;
+          candidateNote = null; candidateCount = 0; smoothedCents = medCents;
+        }
+      } else {
+        candidateNote = null; candidateCount = 0;
+      }
+
+      const tau = 0.14;
+      const alpha = 1 - Math.exp(-dt / tau);
+      if (smoothedCents === null) smoothedCents = medCents;
+      const target = smoothedCents + (medCents - smoothedCents) * alpha;
+      const maxStep = 180 * dt;
+      smoothedCents += Math.max(-maxStep, Math.min(maxStep, target - smoothedCents));
+      smoothedFreq = smoothedFreq === null ? shiftedFreq : smoothedFreq + (shiftedFreq - smoothedFreq) * (1 - Math.exp(-dt / 0.16));
+
+      activeCents = smoothedCents;
+      const col = colorForCents(activeCents);
+      noteEl.textContent = lockedNoteName;
+      noteEl.style.color = col;
+      octaveEl.textContent = lockedOctave;
+      centsEl.textContent = `${smoothedFreq.toFixed(1)} Hz · ${activeCents >= 0 ? "+" : ""}${activeCents.toFixed(0)}¢`;
+
+      const activeIdx = Math.max(0, Math.min(20, Math.round(10 + activeCents / 5)));
+      bars.forEach((b, i) => {
+        b.className = "bar";
+        const dist = Math.abs(i - 10);
+        if (Math.abs(activeCents) <= 4 && dist <= 1 && i === activeIdx) b.classList.add("on", "green");
+        else if (i === activeIdx) b.classList.add("on", Math.abs(activeCents) <= 15 ? "amber" : "red");
+      });
+    } else if (now - lastValidTime > HOLD_MS) {
+      pitchWindow.length = 0; smoothedCents = null; smoothedFreq = null;
+      lockedNoteName = "--"; lockedOctave = ""; candidateNote = null; candidateCount = 0;
+      noteEl.textContent = "--"; noteEl.style.color = "var(--t-text)"; octaveEl.textContent = "";
+      centsEl.textContent = "0.0 Hz · 0¢";
+      bars.forEach((b) => (b.className = "bar"));
+    } else if (smoothedCents !== null) {
+      activeCents = smoothedCents;
+      activeAlpha = Math.max(0, 1 - (now - lastValidTime) / HOLD_MS);
+    }
+
+    history.push({ cents: activeCents, alpha: activeAlpha });
+    if (history.length > HISTORY_LEN) history.shift();
+    drawGraph(activeCents);
+  }
+
+  function loop(now) {
+    if (!running || !analyser) return;
+    const buf = new Float32Array(analyser.fftSize);
+    analyser.getFloatTimeDomainData(buf);
+    updateUI(now, autoCorrelate(buf, ctx.sampleRate));
+    rafId = requestAnimationFrame(loop);
+  }
+
+  async function startTuner() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!ctx) ctx = new AudioCtx();
+      if (ctx.state === "suspended") await ctx.resume();
+
+      stream = await openMicStream();
+      srcNode = ctx.createMediaStreamSource(stream);
+      analyser = ctx.createAnalyser();
+      analyser.fftSize = 4096;
+
+      keepAlive = ctx.createGain();
+      keepAlive.gain.value = 0.0001;
+      srcNode.connect(analyser);
+      analyser.connect(keepAlive);
+      keepAlive.connect(ctx.destination);
+
+      running = true;
+      history.length = 0; pitchWindow.length = 0;
+      smoothedCents = null; smoothedFreq = null; lockedNoteName = "--";
+      lastValidTime = 0; lastFrameTime = 0;
+      powerBtn.textContent = "MIC ON — TAP TO STOP";
+      powerBtn.classList.add("active");
+      setStatus(`ctx: ${ctx.state} · ${Math.round(ctx.sampleRate)} Hz`);
+      rafId = requestAnimationFrame(loop);
+    } catch (err) {
+      setStatus(`${err.name || "Error"}: ${err.message || "Mic blocked"}`);
+    }
+  }
+
+  function stopRefTone() {
+    if (refOsc) {
+      refOsc.stop(); refOsc.disconnect(); refOsc = null;
+      refGain.disconnect(); refGain = null;
+      toneBtn.textContent = "Ref Tone: OFF";
+    }
+  }
+
+  function stopTuner() {
+    running = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    if (srcNode) { srcNode.disconnect(); srcNode = null; }
+    if (analyser) { analyser.disconnect(); analyser = null; }
+    if (keepAlive) { keepAlive.disconnect(); keepAlive = null; }
+    if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; }
+    history.length = 0; pitchWindow.length = 0;
+    smoothedCents = null; smoothedFreq = null; lockedNoteName = "--";
+    lvlEl.style.width = "0%";
+    noteEl.textContent = "--"; noteEl.style.color = "var(--t-text)"; octaveEl.textContent = "";
+    centsEl.textContent = "0.0 Hz · 0¢";
+    bars.forEach((b) => (b.className = "bar"));
+    drawGraph(null);
+    powerBtn.textContent = "MIC OFF — TAP TO TUNE";
+    powerBtn.classList.remove("active");
+    setStatus("Stopped");
+  }
+
+  window.openWtuneDrawer = function () {
+    drawer.classList.add("open");
+    document.body.classList.add("wtune-open");
+    requestAnimationFrame(() => { resizeCanvas(); drawGraph(null); });
+  };
+
+  window.closeWtuneDrawer = function () {
+    stopTuner();
+    stopRefTone();
+    drawer.classList.remove("open");
+    document.body.classList.remove("wtune-open");
+  };
+
+  window.toggleWtuneDrawer = function () {
+    if (drawer.classList.contains("open")) window.closeWtuneDrawer();
+    else window.openWtuneDrawer();
+  };
+
+  closeBtn.addEventListener("click", window.closeWtuneDrawer);
+  powerBtn.addEventListener("click", () => (running ? stopTuner() : startTuner()));
+
+  flatBtn.addEventListener("click", () => {
+    flatSemitones = (flatSemitones + 1) % 5;
+    flatBtn.textContent = flatSemitones ? `Pitch Shift: ${flatSemitones}♭` : "Pitch Shift: 0♭";
+  });
+
+  a4Sel.addEventListener("change", () => {
+    if (refOsc && ctx) {
+      refOsc.frequency.setValueAtTime(Number(a4Sel.value), ctx.currentTime);
+      toneBtn.textContent = `Ref Tone: ${a4Sel.value}Hz`;
+    }
+  });
+
+  toneBtn.addEventListener("click", async () => {
+    if (!ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      ctx = new AudioCtx();
+    }
+    if (ctx.state === "suspended") await ctx.resume();
+    if (refOsc) { stopRefTone(); return; }
+    refOsc = ctx.createOscillator();
+    refGain = ctx.createGain();
+    refOsc.frequency.value = Number(a4Sel.value);
+    refGain.gain.value = 0.08;
+    refOsc.connect(refGain);
+    refGain.connect(ctx.destination);
+    refOsc.start();
+    toneBtn.textContent = `Ref Tone: ${a4Sel.value}Hz`;
+  });
+
+  document.addEventListener("visibilitychange", async () => {
+    if (!document.hidden && running && ctx && ctx.state === "suspended") {
+      await ctx.resume();
+    }
+  });
+})();
+
+function hydrateFromText(text) {
+  const parsed = parseSongsTxt(text);
+  if (!parsed.songs.length) throw new Error("No songs found after ________________ divider.");
+  const saved = ld(KEY);
+  if (saved) {
+    try {
+      const local = JSON.parse(saved);
+      for (const ls of local) {
+        if (ls.addedViaUg && !parsed.songs.some((rs) => norm(rs.title) === norm(ls.title))) {
+          parsed.songs.push(ls);
+        }
+      }
+    } catch (e) {}
+  }
+  start(parsed.songs, "");
+  resolveSongsTxtUgLinks(parsed);
+}
+
+function renderErrorScreen(message) {
+  $("#app").innerHTML =
+    `<div id="imp"><h1>Could not load songs.txt</h1>`
+    + `<p style="color:var(--danger)">${esc(message)}</p>`
+    + `<p>Serve over HTTP (e.g. <code>python3 -m http.server 8000</code>) with <code>songs.txt</code> beside <code>index.html</code>, or pick a local <code>songs.txt</code> file below:</p>`
+    + `<p><input type="file" id="txt-file" accept=".txt,text/plain"></p></div>`;
+  $("#txt-file").onchange = async function () {
+    const file = this.files && this.files[0];
+    if (!file) return;
+    try { hydrateFromText(await file.text()); }
+    catch (err) { renderErrorScreen(err.message); }
+  };
+}
+
+async function loadFromSongsTxt() {
+  try {
+    const res = await fetch(SONGS_URL, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${SONGS_URL}`);
+    hydrateFromText(await res.text());
+  } catch (err) {
+    renderErrorScreen(err.message || "Fetch failed");
+  }
+}
+
+loadFromSongsTxt();
+</script>
+</body>
+</html> 
