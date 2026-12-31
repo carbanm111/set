@@ -482,6 +482,13 @@ function parseSongsTxt(raw) {
 function lineHtml(l) {
   if (!l.trim()) return "\n";
   if (/^\s*\[.*\]\s*$/.test(l)) return '<span class="t">' + esc(l) + "</span>\n";
+  if (isChord(l)) {
+    return esc(l).replace(CHORD_TOKEN_RE, (m) => {
+      const raw = m.replace(/[()]/g, "");
+      if (!normalizeChordName(raw, "ukulele") && !normalizeChordName(raw, "guitar")) return m;
+      return `<span class="c" tabindex="0" data-chord="${esc(raw)}">${m}</span>`;
+    }) + "\n";
+  }
   return esc(l) + "\n";
 }
 
