@@ -28,10 +28,30 @@ button:disabled{opacity:0.55;cursor:wait}
 .ug-ref{font-size:13px;color:var(--dim);text-decoration:underline;padding:6px 8px}
 .del-ug{font-size:13px;min-width:0;height:32px;padding:0 10px;border-radius:6px;color:var(--danger);border-color:var(--danger);background:transparent}
 .del-ug:hover{background:var(--danger);color:var(--bg)}
-.cue{display:inline-block;background:var(--cuebg);color:var(--cue);padding:8px 12px;border-radius:6px;font-size:clamp(16px,3vw,22px);margin-bottom:18px}
+.cue{display:inline-block;background:var(--cuebg);color:var(--cue);padding:8px 12px;border-radius:6px;font-size:clamp(16px,3vw,22px);margin-bottom:14px}
+
+/* Ukulele Chord Strip at Top of Chart */
+.uke-strip{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.uke-chip{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 8px;min-width:66px;border-radius:8px;background:var(--bg);border:1px solid var(--line);cursor:pointer}
+.uke-chip:hover,.uke-chip:focus-visible{border-color:var(--ch);outline:none}
+.uke-chip-name{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;color:var(--ch)}
+.uke-chip svg{display:block;width:54px;height:62px}
+.uke-chip-unknown{font-size:10px;color:var(--dim);padding:16px 4px}
+
 .body{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;white-space:pre;overflow-x:auto;line-height:1.5;font-size:var(--fs,20px)}
-.body .c{color:var(--ch);font-weight:700}.body .t{color:var(--dim)}
+.body .c{color:var(--ch);font-weight:700;border-radius:3px;padding:0 1px;cursor:pointer}
+.body .c:hover,.body .c:focus-visible{background:rgba(242,184,75,0.18);outline:1px solid var(--ch)}
+.body .t{color:var(--dim)}
 .know{color:var(--dim);font-size:22px}
+
+/* Hover / Tap Ukulele Chord Popover */
+#uke-tip{position:fixed;z-index:40;display:none;pointer-events:none;background:rgba(14,17,23,0.94);color:#eef2f7;
+  border:1px solid rgba(242,184,75,0.55);border-radius:12px;padding:10px 12px;box-shadow:0 14px 34px rgba(0,0,0,0.65);min-width:128px;text-align:center}
+#uke-tip.open{display:block}
+#uke-tip .tip-title{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:15px;color:#f2b84b;margin-bottom:4px}
+#uke-tip .tip-sub{font-size:11px;color:#9aa4b2;margin-top:4px}
+#uke-tip svg{display:block;margin:0 auto;width:96px;height:110px}
+
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--panel);border-top:1px solid var(--line);display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));transition:right 180ms ease}
 body.wtune-open .bar{right:var(--drawer-w)}
 .bar span{min-width:42px;text-align:center;font-size:14px;color:var(--dim)}
@@ -139,6 +159,7 @@ input[type="range"]#gainSlider::-moz-range-thumb{
 </head>
 <body>
 <div id="app"><p style="padding:24px 16px;color:var(--dim)">Loading songs.txt…</p></div>
+<div id="uke-tip" role="tooltip" aria-hidden="true"></div>
 
 <div id="ug-modal" role="dialog" aria-modal="true" aria-labelledby="ug-heading">
   <div class="ug-box">
@@ -226,9 +247,111 @@ const SONGS_URL = "./songs.txt";
 const DIVIDER_RE = /^[ \t]*_{4,}[ \t]*$/gm;
 const UG_RE = /^https?:\/\/(?:tabs\.)?ultimate-guitar\.com\/tab\/[^\s]+$/i;
 const CH = /^\(?(N\.C\.?|[A-G][#b]?(maj|min|dim|aug|sus|m|M)?\d*(add\d+)?(\/[A-G][#b]?\d*)?|x\d+|\||%)\)?$/;
+const CHORD_TOKEN_RE = /(\(?[A-G][#b]?(?:maj|min|dim|aug|sus|m|M)?\d*(?:add\d+)?(?:\/[A-G][#b]?\d*)?\)?)/g;
 
 const $ = (s) => document.querySelector(s);
 const S = { songs: [], play: false, speed: 40, fs: 20, hold: 0, acc: 0, last: 0 };
+
+/* Ukulele Chord Engine (G-C-E-A standard tuning: [g, C, E, A], -1 = mute, 0 = open) */
+const UKE_CHORDS = {
+  "C": [0,0,0,3], "Cm": [0,3,3,3], "C7": [0,0,0,1], "Cmaj7": [0,0,0,2], "Cm7": [3,3,3,3], "Csus4": [0,0,1,3], "Csus2": [0,2,3,3], "Cdim": [2,3,2,3], "Caug": [1,0,0,3], "C6": [0,0,0,0],
+  "C#": [1,1,1,4], "Db": [1,1,1,4], "C#m": [1,1,0,4], "Dbm": [1,1,0,4], "C#7": [1,1,1,2], "Db7": [1,1,1,2],
+  "D": [2,2,2,0], "Dm": [2,2,1,0], "D7": [2,2,2,3], "Dmaj7": [2,2,2,4], "Dm7": [2,2,1,3], "Dsus4": [0,2,3,0], "Dsus2": [2,2,0,0], "Ddim": [1,2,1,2], "D6": [2,2,2,2],
+  "D#": [0,3,3,1], "Eb": [0,3,3,1], "D#m": [3,3,2,1], "Ebm": [3,3,2,1], "Eb7": [3,3,3,4], "Ebm7": [3,2,1,1],
+  "E": [1,4,0,2], "Em": [0,4,3,2], "E7": [1,2,0,2], "Emaj7": [1,3,0,2], "Em7": [0,2,0,2], "Esus4": [2,4,0,2], "Edim": [2,3,2,3],
+  "F": [2,0,1,0], "Fm": [1,0,1,3], "F7": [2,3,1,3], "Fmaj7": [2,4,1,3], "Fm7": [1,3,1,3], "Fsus4": [3,0,1,1], "Fsus2": [2,0,1,3], "F6": [2,2,1,3],
+  "F#": [3,1,2,1], "Gb": [3,1,2,1], "F#m": [2,1,2,0], "Gbm": [2,1,2,0], "F#7": [3,4,2,4], "F#m7": [2,4,2,4],
+  "G": [0,2,3,2], "Gm": [0,2,3,1], "G7": [0,2,1,2], "Gmaj7": [0,2,2,2], "Gm7": [0,2,1,1], "Gsus4": [0,2,3,3], "Gsus2": [0,2,3,0], "Gdim": [0,1,0,1], "G6": [0,2,0,2],
+  "G#": [5,3,4,3], "Ab": [5,3,4,3], "G#m": [4,3,4,2], "Abm": [4,3,4,2], "Ab7": [1,3,2,3], "Abmaj7": [5,3,3,3],
+  "A": [2,1,0,0], "Am": [2,0,0,0], "A7": [0,1,0,0], "Amaj7": [1,1,0,0], "Am7": [0,0,0,0], "Asus4": [2,2,0,0], "Asus2": [2,4,0,0], "Adim": [2,3,2,3], "A6": [2,4,2,4],
+  "A#": [3,2,1,1], "Bb": [3,2,1,1], "A#m": [3,1,1,1], "Bbm": [3,1,1,1], "Bb7": [1,2,1,1], "Bbmaj7": [3,2,1,3], "Bbm7": [1,1,1,1],
+  "B": [4,3,2,2], "Bm": [4,2,2,2], "B7": [2,3,2,2], "Bmaj7": [3,3,2,2], "Bm7": [2,2,2,2], "Bsus4": [4,4,2,2],
+  "G/B": [0,2,3,2], "C/G": [0,0,0,3], "Am/E": [2,0,0,0], "F/A": [2,0,1,0], "D/F#": [2,2,2,0], "Em/B": [0,4,3,2]
+};
+
+function normalizeChordName(raw) {
+  let c = String(raw || "").replace(/[()]/g, "").trim();
+  if (!c || /^N\.?C\.?$/i.test(c)) return "";
+  if (UKE_CHORDS[c]) return c;
+  const slashBase = c.split("/")[0];
+  if (UKE_CHORDS[slashBase]) return slashBase;
+  const stripped = slashBase.replace(/(add\d+|maj\d+|min\d+|\d+)$/, "");
+  if (UKE_CHORDS[stripped]) return stripped;
+  const rootMatch = stripped.match(/^[A-G][#b]?/);
+  return rootMatch && UKE_CHORDS[rootMatch[0]] ? rootMatch[0] : "";
+}
+
+function renderUkeSvg(chordName, opts = {}) {
+  const key = normalizeChordName(chordName);
+  const frets = key ? UKE_CHORDS[key] : null;
+  const width = opts.width || 96;
+  const height = opts.height || 110;
+  const padL = 14, padR = 10, padT = 20, padB = 10;
+  const gridW = width - padL - padR;
+  const gridH = height - padT - padB;
+  const strings = 4;
+  const fretCount = 4;
+
+  if (!frets) {
+    return `<svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" aria-hidden="true">`
+      + `<text x="${width / 2}" y="${height / 2 + 4}" text-anchor="middle" fill="#8b99a8" font-size="11" font-family="JetBrains Mono,monospace">No chart</text></svg>`;
+  }
+
+  const positive = frets.filter((f) => f > 0);
+  const maxF = Math.max(0, ...positive);
+  const minF = Math.min(...positive);
+  const baseFret = maxF > 4 ? Math.max(1, minF) : 1;
+
+  let svg = `<svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${esc(chordName)} ukulele chord">`;
+  if (baseFret === 1) {
+    svg += `<rect x="${padL}" y="${padT - 3}" width="${gridW}" height="4" rx="1" fill="#eef2f7"/>`;
+  } else {
+    svg += `<text x="${padL - 3}" y="${padT + gridH / fretCount * 0.65}" text-anchor="end" fill="#9aa4b2" font-size="10" font-family="JetBrains Mono,monospace">${baseFret}fr</text>`;
+  }
+
+  for (let f = 0; f <= fretCount; f++) {
+    const y = padT + (gridH / fretCount) * f;
+    svg += `<line x1="${padL}" y1="${y}" x2="${padL + gridW}" y2="${y}" stroke="rgba(238,242,247,0.28)" stroke-width="1"/>`;
+  }
+  for (let s = 0; s < strings; s++) {
+    const x = padL + (gridW / (strings - 1)) * s;
+    svg += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + gridH}" stroke="rgba(238,242,247,0.65)" stroke-width="1.2"/>`;
+    const fret = frets[s];
+    if (fret < 0) {
+      svg += `<text x="${x}" y="${padT - 6}" text-anchor="middle" fill="#ff4d4f" font-size="11" font-weight="700">×</text>`;
+    } else if (fret === 0) {
+      svg += `<circle cx="${x}" cy="${padT - 8}" r="3.2" fill="none" stroke="#22e584" stroke-width="1.5"/>`;
+    } else {
+      const rel = fret - baseFret + 1;
+      if (rel >= 1 && rel <= fretCount) {
+        const cy = padT + (gridH / fretCount) * (rel - 0.5);
+        const r = Math.min(gridW / (strings * 2.3), 7);
+        svg += `<circle cx="${x}" cy="${cy}" r="${r}" fill="#f2b84b"/>`;
+      }
+    }
+  }
+  svg += `</svg>`;
+  return svg;
+}
+
+function extractSongChords(lines) {
+  const seen = new Set();
+  const list = [];
+  for (const l of lines || []) {
+    if (!isChord(l)) continue;
+    const parts = l.trim().split(/\s+/);
+    for (const tok of parts) {
+      if (!CH.test(tok)) continue;
+      const clean = tok.replace(/[()]/g, "");
+      if (!clean || /^N\.?C\.?$/i.test(clean) || /^[x|%]/.test(clean)) continue;
+      if (!seen.has(clean)) {
+        seen.add(clean);
+        list.push(clean);
+      }
+    }
+  }
+  return list;
+}
 
 function ld(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function sv(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -292,7 +415,13 @@ function parseSongsTxt(raw) {
 function lineHtml(l) {
   if (!l.trim()) return "\n";
   if (/^\s*\[.*\]\s*$/.test(l)) return '<span class="t">' + esc(l) + "</span>\n";
-  if (isChord(l)) return '<span class="c">' + esc(l) + "</span>\n";
+  if (isChord(l)) {
+    return esc(l).replace(CHORD_TOKEN_RE, (m) => {
+      const raw = m.replace(/[()]/g, "");
+      if (!normalizeChordName(raw)) return m;
+      return `<span class="c" tabindex="0" data-chord="${esc(raw)}">${m}</span>`;
+    }) + "\n";
+  }
   return esc(l) + "\n";
 }
 
@@ -517,6 +646,37 @@ $("#ug-save").onclick = async function () {
   status(`Added "${title}"`);
 };
 
+/* Hover / Focus Ukulele Tooltip */
+const ukeTip = $("#uke-tip");
+let pinnedChordEl = null;
+
+function showUkeTip(chordName, anchorEl, clientX, clientY) {
+  const mapped = normalizeChordName(chordName);
+  const frets = mapped ? UKE_CHORDS[mapped] : null;
+  const fretText = frets ? frets.map((f) => (f < 0 ? "X" : String(f))).join("-") + " (g-C-E-A)" : "Unmapped";
+  ukeTip.innerHTML = `<div class="tip-title">${esc(chordName)}</div>`
+    + renderUkeSvg(chordName, { width: 96, height: 110 })
+    + `<div class="tip-sub">${esc(fretText)}</div>`;
+  ukeTip.classList.add("open");
+  ukeTip.setAttribute("aria-hidden", "false");
+
+  const rect = anchorEl ? anchorEl.getBoundingClientRect() : null;
+  const tipRect = ukeTip.getBoundingClientRect();
+  let x = (clientX != null ? clientX : (rect ? rect.left + rect.width / 2 : 100)) - tipRect.width / 2;
+  let y = (rect ? rect.top : (clientY || 100)) - tipRect.height - 10;
+  if (y < 56) y = (rect ? rect.bottom : (clientY || 100)) + 10;
+  x = Math.max(8, Math.min(innerWidth - tipRect.width - 8, x));
+  y = Math.max(8, Math.min(innerHeight - tipRect.height - 8, y));
+  ukeTip.style.left = x + "px";
+  ukeTip.style.top = y + "px";
+}
+
+function hideUkeTip() {
+  ukeTip.classList.remove("open");
+  ukeTip.setAttribute("aria-hidden", "true");
+  pinnedChordEl = null;
+}
+
 function start(songs, warn) {
   S.songs = songs;
   S.speed = +ld("speed") || 40;
@@ -525,6 +685,12 @@ function start(songs, warn) {
   const opts = songs.map((s, i) => `<option value="${i}">${i + 1}. ${esc(s.title)}</option>`).join("");
   const secs = songs.map((s, i) => {
     const body = s.lines && s.lines.length ? s.lines.map(lineHtml).join("") : "";
+    const chords = extractSongChords(s.lines);
+    const stripHtml = chords.length
+      ? `<div class="uke-strip" aria-label="Ukulele chords for ${esc(s.title)}">`
+        + chords.map((ch) => `<button type="button" class="uke-chip" data-chord="${esc(ch)}"><span class="uke-chip-name">${esc(ch)}</span>${renderUkeSvg(ch, { width: 54, height: 62 })}</button>`).join("")
+        + `</div>`
+      : "";
     let ugControls = "";
     if (s.hasUg || s.addedViaUg || s.ugUrl) {
       const linkHtml = s.ugUrl ? `<a class="ug-ref" href="${esc(s.ugUrl)}" target="_blank" rel="noopener">UG ↗</a>` : "";
@@ -533,6 +699,7 @@ function start(songs, warn) {
     }
     return `<section class="song" id="s${i}"><div class="song-head"><h2>${esc(s.title)}</h2>${ugControls}</div>`
       + (s.cue ? `<div class="cue">${esc(s.cue)}</div>` : "")
+      + stripHtml
       + (body ? `<div class="body">${body}</div>` : `<div class="know">${i < 6 ? "You know this." : "—"}</div>`)
       + `<div class="end"></div></section>`;
   }).join("");
@@ -565,13 +732,48 @@ function start(songs, warn) {
   document.querySelectorAll(".del-ug").forEach((btn) => {
     btn.onclick = () => deleteUgSong(+btn.getAttribute("data-idx"));
   });
+
+  const appEl = $("#app");
+  appEl.addEventListener("mouseover", (e) => {
+    const target = e.target.closest(".body .c[data-chord], .uke-chip[data-chord]");
+    if (!target || pinnedChordEl) return;
+    showUkeTip(target.getAttribute("data-chord"), target, e.clientX, e.clientY);
+  });
+  appEl.addEventListener("mouseout", (e) => {
+    const target = e.target.closest(".body .c[data-chord], .uke-chip[data-chord]");
+    if (!target || pinnedChordEl) return;
+    if (target.contains(e.relatedTarget)) return;
+    hideUkeTip();
+  });
+  appEl.addEventListener("focusin", (e) => {
+    const target = e.target.closest(".body .c[data-chord], .uke-chip[data-chord]");
+    if (!target) return;
+    showUkeTip(target.getAttribute("data-chord"), target);
+  });
+  appEl.addEventListener("focusout", (e) => {
+    if (!e.target.closest(".body .c[data-chord], .uke-chip[data-chord]") || pinnedChordEl) return;
+    hideUkeTip();
+  });
+  appEl.addEventListener("click", (e) => {
+    const target = e.target.closest(".body .c[data-chord], .uke-chip[data-chord]");
+    if (!target) return;
+    if (pinnedChordEl === target) { hideUkeTip(); return; }
+    pinnedChordEl = target;
+    showUkeTip(target.getAttribute("data-chord"), target, e.clientX, e.clientY);
+  });
+
   window.addEventListener("scroll", () => {
     const i = cur(), sel = $("#sel");
     if (sel && +sel.value !== i) sel.value = i;
+    if (pinnedChordEl) hideUkeTip();
   }, { passive: true });
   spd(0);
   status("Loaded from songs.txt");
 }
+
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".body .c[data-chord], .uke-chip[data-chord], #uke-tip")) hideUkeTip();
+});
 
 function cur() { let r = 0; for (let i = 0; i < S.songs.length; i++) { if (document.getElementById("s" + i).getBoundingClientRect().top <= innerHeight * 0.35) r = i; } return r; }
 function atEnd() { const e = document.getElementById("s" + cur()).querySelector(".end"); return e.getBoundingClientRect().top < innerHeight * 0.8; }
@@ -597,12 +799,13 @@ function tick(t) {
 
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape") {
+    hideUkeTip();
     if ($("#wtune-drawer").classList.contains("open")) { closeWtuneDrawer(); return; }
     if ($("#ug-modal").classList.contains("open")) { closeUgModal(); return; }
   }
   if (!S.songs.length || $("#ug-modal").classList.contains("open") || /TEXTAREA|SELECT|INPUT/.test(e.target.tagName)) return;
   const k = e.key;
-  if (k === " " || k === "Enter") { if (e.target.tagName === "BUTTON") return; e.preventDefault(); toggle(); }
+  if (k === " " || k === "Enter") { if (e.target.tagName === "BUTTON" || e.target.classList.contains("c")) return; e.preventDefault(); toggle(); }
   else if (k === "ArrowRight" || k === "PageDown") { e.preventDefault(); goTo(cur() + 1); }
   else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); goTo(cur() - 1); }
   else if (k === "ArrowUp") { e.preventDefault(); spd(5); }
@@ -828,7 +1031,6 @@ document.addEventListener("keydown", function (e) {
       const shiftedFreq = rawFreq * Math.pow(2, flatSemitones / 12);
       const midi = 69 + 12 * Math.log2(shiftedFreq / a4);
       const nearest = Math.round(midi);
-      const noteName = NOTES[((nearest % 12) + 12) % 12];
 
       pitchWindow.push(midi);
       if (pitchWindow.length > 5) pitchWindow.shift();
@@ -1062,5 +1264,5 @@ async function loadFromSongsTxt() {
 
 loadFromSongsTxt();
 </script>
-</body> 
+</body>
 </html>
