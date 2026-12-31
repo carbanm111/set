@@ -11,7 +11,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 :root[data-theme="light"]{--bg:#eef1f4;--panel:#fff;--tx:#1b2430;--dim:#6b7785;--ch:#a85a00;--cue:#0b6b63;--cuebg:#d9efec;--line:#cfd6de;--danger:#b91c1c}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:Archivo,system-ui,sans-serif;padding-bottom:110px;transition:padding-right 180ms ease}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Archivo,system-ui,sans-serif;padding-bottom:118px;transition:padding-right 180ms ease}
 body.wtune-open{padding-right:var(--drawer-w)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--panel);z-index:10}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--panel);border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;padding:8px 12px}
@@ -24,304 +24,143 @@ button:disabled{opacity:0.55;cursor:wait}
 .song{min-height:100vh;padding:28px 16px 45vh;max-width:900px;margin:0 auto;border-bottom:1px solid var(--line)}
 .song-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
 .song h2{font-weight:800;font-size:clamp(28px,6vw,48px);line-height:1.1;margin:0}
-.ug-actions-inline{display:flex;align-items:center;gap:8px;flex-shrink:0;padding-top:6px}
-.ug-ref{font-size:13px;color:var(--dim);text-decoration:underline;padding:6px 8px}
-.del-ug{font-size:13px;min-width:0;height:32px;padding:0 10px;border-radius:6px;color:var(--danger);border-color:var(--danger);background:transparent}
-.del-ug:hover{background:var(--danger);color:var(--bg)}
 .cue-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
 .cue{display:inline-block;background:var(--cuebg);color:var(--cue);padding:8px 12px;border-radius:6px;font-size:clamp(16px,3vw,22px)}
 .bpm-pill{display:inline-flex;align-items:center;gap:6px;height:36px;min-width:0;padding:0 12px;border-radius:999px;font-size:13px;font-weight:700;font-family:"JetBrains Mono",monospace;background:var(--panel);color:var(--ch);border:1px solid var(--ch)}
 .bpm-pill.active{background:var(--ch);color:var(--bg)}
-
-/* Chord Strip at Top of Chart (Full Pop-Open Size) */
-.chord-strip-wrap{margin:0 0 18px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
-.chord-strip-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.chord-strip-label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:700}
-.inst-switch{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
-.inst-btn{font-size:12px;font-weight:700;height:30px;min-width:0;padding:0 11px;border:0;border-radius:0;background:transparent;color:var(--dim)}
-.inst-btn.active{background:var(--cuebg);color:var(--cue)}
-.chord-strip{display:flex;flex-wrap:wrap;gap:10px}
-.chord-chip{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 10px;min-width:116px;border-radius:10px;background:var(--bg);border:1px solid var(--line);cursor:pointer}
-.chord-chip:hover,.chord-chip:focus-visible{border-color:var(--ch);outline:none}
-.chord-chip-name{font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:700;color:var(--ch)}
-.chord-chip svg{display:block;width:96px;height:110px}
-
 .body{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;white-space:pre;overflow-x:auto;line-height:1.5;font-size:var(--fs,20px)}
 .body .c{color:var(--ch);font-weight:700;border-radius:3px;padding:0 1px;cursor:pointer}
-.body .c:hover,.body .c:focus-visible{background:rgba(242,184,75,0.18);outline:1px solid var(--ch)}
 .body .t{color:var(--dim)}
 .know{color:var(--dim);font-size:22px}
-
-/* Hover / Tap Chord Popover */
-#chord-tip{position:fixed;z-index:40;display:none;pointer-events:auto;background:rgba(14,17,23,0.96);color:#eef2f7;
-  border:1px solid rgba(242,184,75,0.55);border-radius:12px;padding:10px 12px;box-shadow:0 14px 34px rgba(0,0,0,0.65);min-width:144px;text-align:center}
-#chord-tip.open{display:block}
-#chord-tip .tip-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
-#chord-tip .tip-title{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:15px;color:#f2b84b}
-#chord-tip .tip-inst{display:inline-flex;border:1px solid rgba(255,255,255,0.18);border-radius:6px;overflow:hidden}
-#chord-tip .tip-inst button{height:22px;min-width:0;padding:0 7px;font-size:11px;font-weight:700;border:0;border-radius:0;background:transparent;color:#9aa4b2}
-#chord-tip .tip-inst button.active{background:rgba(127,224,212,0.2);color:#7fe0d4}
-#chord-tip .tip-sub{font-size:11px;color:#9aa4b2;margin-top:4px}
-#chord-tip svg{display:block;margin:0 auto;width:96px;height:110px}
-
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--panel);border-top:1px solid var(--line);display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));transition:right 180ms ease}
-body.wtune-open .bar{right:var(--drawer-w)}
-.bar span{min-width:42px;text-align:center;font-size:14px;color:var(--dim)}
-.click-btn{font-size:13px;font-weight:700;min-width:0;height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--tx)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--panel);border-top:1px solid var(--line);display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+.bar span{min-width:34px;text-align:center;font-size:13px;color:var(--dim)}
+.click-group{display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 5px}
+.click-btn{font-size:12px;font-weight:700;min-width:0;height:34px;padding:0 9px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--tx)}
 .click-btn.active{background:var(--ch);color:var(--bg);border-color:var(--ch)}
-.beat-leds{display:inline-flex;align-items:center;gap:4px;padding:0 2px}
-.beat-led{width:10px;height:10px;border-radius:999px;background:var(--line);border:1px solid var(--dim);transition:transform 60ms ease,background 60ms ease}
+.bpm-adj{font-size:15px;font-weight:700;min-width:30px;width:30px;height:34px;padding:0;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--tx)}
+.bpm-input{width:56px;height:34px;padding:0 4px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ch);font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;text-align:center;-moz-appearance:textfield}
+.bpm-input::-webkit-inner-spin-button,.bpm-input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.tap-btn{font-size:11px;font-weight:700;min-width:0;height:34px;padding:0 8px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--cue)}
+.click-sound-sel{height:34px;padding:0 6px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--tx);font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700}
+.click-vol{width:64px;accent-color:var(--cue);cursor:pointer}
+.beat-leds{display:inline-flex;align-items:center;gap:3px;padding:0 3px}
+.beat-led{width:9px;height:9px;border-radius:999px;background:var(--line);border:1px solid var(--dim);transition:transform 50ms ease,background 50ms ease}
 .beat-led.on{transform:scale(1.25);background:var(--ch);border-color:var(--ch)}
 .beat-led.accent.on{background:var(--cue);border-color:var(--cue)}
-#imp{max-width:700px;margin:0 auto;padding:24px 16px}
-#imp textarea{width:100%;height:260px;font:14px "JetBrains Mono",monospace;background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:10px}
-#imp p{line-height:1.5}
 .link{background:none;border:0;color:var(--dim);font-size:13px;min-width:0;height:auto;text-decoration:underline;padding:4px 6px}
-
-/* UG Modal */
-#ug-modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,0.75);display:none;align-items:center;justify-content:center;padding:16px}
-#ug-modal.open{display:flex}
-.ug-box{background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:12px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;padding:20px}
-.ug-box h3{margin:0 0 6px;font-size:22px}
-.ug-box label{display:block;font-size:13px;color:var(--dim);margin:12px 0 4px}
-.ug-box input,.ug-box select,.ug-box textarea{width:100%;font-family:inherit;font-size:15px;padding:10px;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:6px}
-.ug-box textarea{font-family:"JetBrains Mono",monospace;font-size:13px;height:140px;resize:vertical}
-.ug-btn-sm{font-size:15px;height:42px;padding:0 14px;min-width:auto}
-.ug-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
-.ug-hint{font-size:13px;color:var(--dim);margin:4px 0 0;line-height:1.4}
-.ug-err{font-size:13px;color:var(--danger);margin:8px 0 0;line-height:1.4}
-#ug-fallback{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
-
-/* Translucent WTune Right Drawer (no backdrop blur so lyrics stay crisp) */
-#wtune-drawer{
-  position:fixed;top:env(safe-area-inset-top,0px);right:0;bottom:0;z-index:25;
-  width:min(var(--drawer-w),100vw);display:none;flex-direction:column;
-  background:rgba(15,18,24,0.74);border-left:1px solid rgba(255,255,255,0.16);
-  box-shadow:-12px 0 36px rgba(0,0,0,0.45);pointer-events:auto
-}
-#wtune-drawer.open{display:flex}
-.pedal{
-  --t-led-off:#2a2f3a;--t-green:#22e584;--t-amber:#f5b727;--t-red:#ff4d4f;--t-text:#eef2f7;--t-muted:#b5c0cf;
-  flex:1;overflow-y:auto;padding:16px;color:var(--t-text);-webkit-tap-highlight-color:transparent
-}
-.pedal .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.pedal .brand{font-weight:800;letter-spacing:.12em;font-size:13px;color:var(--t-muted)}
-.pedal .top-right{display:flex;align-items:center;gap:8px}
-.pedal select,.pedal button.pill{
-  background:rgba(18,21,27,0.78);color:var(--t-text);border:1px solid rgba(255,255,255,0.16);
-  border-radius:10px;padding:7px 9px;font-size:12px;height:auto;min-width:0;cursor:pointer
-}
-.pedal button.wtune-close{
-  background:rgba(18,21,27,0.78);color:var(--t-text);border:1px solid rgba(255,255,255,0.18);
-  border-radius:10px;width:34px;height:34px;min-width:34px;font-size:18px;line-height:1;padding:0;cursor:pointer
-}
-.pedal .meter{
-  margin-top:12px;background:rgba(12,14,18,0.62);border-radius:16px;padding:14px 14px 12px;
-  border:1px solid rgba(255,255,255,0.1);text-align:center
-}
-.pedal .readout{display:flex;align-items:baseline;justify-content:center;gap:10px}
-.pedal .note{font-size:56px;font-weight:800;line-height:1;letter-spacing:-2px;transition:color 140ms linear}
-.pedal .octave{font-size:20px;font-weight:700;color:var(--t-muted)}
-.pedal .cents{margin-top:4px;font-size:13px;color:var(--t-muted);font-variant-numeric:tabular-nums}
-.pedal .graph-wrap{
-  margin-top:12px;position:relative;border-radius:12px;overflow:hidden;
-  background:rgba(8,10,13,0.68);border:1px solid rgba(255,255,255,0.08)
-}
-#pitchGraph{display:block;width:100%;height:140px}
-.pedal .bars{margin-top:10px;display:grid;grid-template-columns:repeat(21,1fr);gap:3px;height:14px}
-.pedal .bar{background:var(--t-led-off);border-radius:3px;transition:background 90ms linear}
-.pedal .bar.on.amber{background:var(--t-amber);box-shadow:0 0 8px var(--t-amber)}
-.pedal .bar.on.green{background:var(--t-green);box-shadow:0 0 10px var(--t-green)}
-.pedal .bar.on.red{background:var(--t-red);box-shadow:0 0 8px var(--t-red)}
-.pedal .lvl-wrap{margin-top:10px;height:6px;background:rgba(26,31,40,0.85);border-radius:999px;overflow:hidden}
-.pedal .lvl{height:100%;width:0%;background:var(--t-green);transition:width 70ms linear}
-.pedal .status{margin-top:8px;font-size:12px;color:var(--t-muted);min-height:16px;word-break:break-word}
-
-/* Input Gain Slider */
-.pedal .gain-row{
-  margin-top:12px;background:rgba(18,21,27,0.72);border:1px solid rgba(255,255,255,0.14);
-  border-radius:12px;padding:10px 12px
-}
-.pedal .gain-head{
-  display:flex;justify-content:space-between;align-items:center;
-  font-size:12px;color:var(--t-muted);margin-bottom:6px;font-variant-numeric:tabular-nums
-}
-.pedal .gain-head strong{color:var(--t-text);font-weight:700}
-input[type="range"]#gainSlider{
-  -webkit-appearance:none;appearance:none;width:100%;height:6px;
-  background:rgba(37,44,56,0.95);border-radius:999px;outline:none;margin:4px 0 2px
-}
-input[type="range"]#gainSlider::-webkit-slider-thumb{
-  -webkit-appearance:none;appearance:none;width:22px;height:22px;
-  border-radius:50%;background:var(--t-green);border:2px solid #0c0e12;
-  box-shadow:0 0 10px rgba(34,229,132,.45);cursor:pointer
-}
-input[type="range"]#gainSlider::-moz-range-thumb{
-  width:22px;height:22px;border-radius:50%;background:var(--t-green);
-  border:2px solid #0c0e12;box-shadow:0 0 10px rgba(34,229,132,.45);cursor:pointer
-}
-
-.pedal .controls{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pedal .footswitch{
-  margin-top:14px;width:100%;padding:16px;height:auto;border-radius:16px;
-  border:1px solid rgba(255,255,255,0.22);background:linear-gradient(180deg,rgba(42,48,60,0.82),rgba(27,31,39,0.86));
-  color:var(--t-text);font-size:15px;font-weight:700;letter-spacing:.08em;cursor:pointer
-}
-.pedal .footswitch.active{border-color:var(--t-green);box-shadow:inset 0 0 0 1px rgba(34,229,132,.4)}
-@media (max-width:760px){
-  body.wtune-open{padding-right:0}
-  body.wtune-open .bar{right:0}
-  #wtune-drawer{width:min(340px,88vw)}
-}
 </style>
 </head>
 <body>
 <div id="app"><p style="padding:24px 16px;color:var(--dim)">Loading songs.txt…</p></div>
-<div id="chord-tip" role="tooltip" aria-hidden="true"></div>
-
-<div id="ug-modal" role="dialog" aria-modal="true" aria-labelledby="ug-heading">
-  <div class="ug-box">
-    <h3 id="ug-heading">Add Ultimate Guitar Link</h3>
-    <label for="ug-url">Ultimate Guitar URL</label>
-    <input type="url" id="ug-url" placeholder="https://tabs.ultimate-guitar.com/tab/...">
-    <p class="ug-hint" id="ug-parsed-info"></p>
-
-    <label for="ug-target">Placement</label>
-    <select id="ug-target">
-      <option value="__new__">+ Add as new song at end of setlist</option>
-    </select>
-
-    <label for="ug-title">Song Title</label>
-    <input type="text" id="ug-title" placeholder="Auto-detected from URL">
-
-    <label for="ug-cue">Cue / Tempo Note (optional)</label>
-    <input type="text" id="ug-cue" placeholder="e.g., 4/4, Tempo: 128, come in after 1 measure">
-
-    <div id="ug-err" class="ug-err"></div>
-
-    <div id="ug-fallback">
-      <label for="ug-body">UG blocked auto-fetch — paste copied tab text here</label>
-      <textarea id="ug-body" placeholder="Paste copied chords/lyrics here..."></textarea>
-    </div>
-
-    <div class="ug-actions">
-      <button type="button" class="ug-btn-sm" id="ug-cancel">Cancel</button>
-      <button type="button" class="go ug-btn-sm" id="ug-save">Pull &amp; Add</button>
-    </div>
-  </div>
-</div>
-
-<aside id="wtune-drawer" aria-label="WTune Chromatic Pedal Tuner">
-  <main class="pedal">
-    <div class="top">
-      <div class="brand">WTUNE // CHROMATIC</div>
-      <div class="top-right">
-        <select id="a4" aria-label="A4 calibration">
-          <option value="432">A4 432 Hz</option>
-          <option value="440" selected>A4 440 Hz</option>
-          <option value="442">A4 442 Hz</option>
-          <option value="444">A4 444 Hz</option>
-        </select>
-        <button type="button" class="wtune-close" id="wtune-close" aria-label="Close WTune">×</button>
-      </div>
-    </div>
-
-    <section class="meter">
-      <div class="readout">
-        <div class="note" id="t-note">--</div>
-        <div class="octave" id="t-octave"></div>
-      </div>
-      <div class="cents" id="t-cents">0.0 Hz · 0¢</div>
-
-      <div class="graph-wrap">
-        <canvas id="pitchGraph"></canvas>
-      </div>
-
-      <div class="bars" id="t-bars"></div>
-      <div class="lvl-wrap"><div class="lvl" id="t-lvl"></div></div>
-      <div class="status" id="t-status">Tap footswitch to enable mic</div>
-    </section>
-
-    <div class="gain-row">
-      <div class="gain-head">
-        <label for="gainSlider">INPUT VOLUME / MIC BOOST</label>
-        <strong id="gainVal">2.0×</strong>
-      </div>
-      <input id="gainSlider" type="range" min="0.5" max="10" step="0.1" value="2.0" />
-    </div>
-
-    <div class="controls">
-      <button class="pill" id="flatBtn" type="button">Pitch Shift: 0♭</button>
-      <button class="pill" id="toneBtn" type="button">Ref Tone: OFF</button>
-    </div>
-
-    <button class="footswitch" id="powerBtn" type="button">MIC OFF — TAP TO TUNE</button>
-  </main>
-</aside>
-
 <script>
 const KEY = "sa-setlist-v1";
-const INST_KEY = "sa-chord-inst";
+const SOUND_KEY = "sa-click-sound";
+const VOL_KEY = "sa-click-vol";
 const SONGS_URL = "./songs.txt";
 const DIVIDER_RE = /^[ \t]*_{4,}[ \t]*$/gm;
-const UG_RE = /^https?:\/\/(?:tabs\.)?ultimate-guitar\.com\/tab\/[^\s]+$/i;
 const CH = /^\(?(N\.C\.?|[A-G][#b]?(maj|min|dim|aug|sus|m|M)?\d*(add\d+)?(\/[A-G][#b]?\d*)?|x\d+|\||%)\)?$/;
-const CHORD_TOKEN_RE = /(\(?[A-G][#b]?(?:maj|min|dim|aug|sus|m|M)?\d*(?:add\d+)?(?:\/[A-G][#b]?\d*)?\)?)/g;
 const TEMPO_RE = /\btempo:\s*(\d{2,3}(?:\.\d+)?)\b/i;
-
 const $ = (s) => document.querySelector(s);
 const S = { songs: [], play: false, speed: 40, fs: 20, hold: 0, acc: 0, last: 0 };
 
+function ld(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function sv(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function clr(k) { try { localStorage.removeItem(k); } catch (e) {} }
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function norm(s) { return s.replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim().toLowerCase(); }
 function parseTempoBpm(cue) {
   const m = String(cue || "").match(TEMPO_RE);
   if (!m) return null;
-  const bpm = parseFloat(m[1]);
+  const bpm = Math.round(parseFloat(m[1]));
   return (bpm >= 30 && bpm <= 300) ? bpm : null;
 }
 
-/* 4/4 Metronome / Click Track Engine (dedicated AudioContext so WTune mic stays clean) */
+/* 4/4 Metronome / Click Track Engine with Adjustable Sound & Volume */
 const ClickEngine = (function () {
-  let ctx = null;
-  let timerId = null;
-  let nextNoteTime = 0;
-  let beat = 0; // 0..3 (4/4)
-  let bpm = null;
-  let running = false;
-  let ledTimeout = null;
+  let ctx = null, noiseBuffer = null, timerId = null, nextNoteTime = 0, beat = 0, bpm = null, running = false, ledTimeout = null;
+  let soundType = ld(SOUND_KEY) || "soft"; // soft | wood | classic | ping
+  let volume = Math.max(0.05, Math.min(1, parseFloat(ld(VOL_KEY)) || 0.45));
 
-  const LOOKAHEAD_MS = 25;
-  const SCHEDULE_AHEAD_SEC = 0.1;
+  const LOOKAHEAD_MS = 20, SCHEDULE_AHEAD_SEC = 0.12;
+
+  function ensureContext() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!ctx) ctx = new AudioCtx();
+    if (!noiseBuffer) {
+      const len = Math.floor(ctx.sampleRate * 0.04);
+      noiseBuffer = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.25));
+    }
+    if (ctx.state === "suspended") ctx.resume().catch(() => {});
+    return ctx;
+  }
 
   function setBeatLed(beatIdx) {
-    const leds = document.querySelectorAll(".beat-led");
-    leds.forEach((el, idx) => el.classList.toggle("on", idx === beatIdx));
+    document.querySelectorAll(".beat-led").forEach((el, idx) => el.classList.toggle("on", idx === beatIdx));
     clearTimeout(ledTimeout);
-    ledTimeout = setTimeout(() => {
-      document.querySelectorAll(".beat-led").forEach((el) => el.classList.remove("on"));
-    }, 110);
+    ledTimeout = setTimeout(() => document.querySelectorAll(".beat-led").forEach((el) => el.classList.remove("on")), 115);
   }
 
   function scheduleClick(beatIdx, time) {
-    if (!ctx) return;
-    const isDownbeat = beatIdx === 0;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "triangle";
-    osc.frequency.setValueAtTime(isDownbeat ? 1320 : 880, time);
+    const c = ensureContext();
+    const isDown = beatIdx === 0;
+    const master = volume;
 
-    gain.gain.setValueAtTime(0.0001, time);
-    gain.gain.exponentialRampToValueAtTime(isDownbeat ? 0.28 : 0.16, time + 0.003);
-    gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.065);
+    if (soundType === "soft") {
+      // Warm, non-grating sine thump (closest to a gentle practice click)
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(isDown ? 520 : 390, time);
+      osc.frequency.exponentialRampToValueAtTime(isDown ? 180 : 140, time + 0.055);
+      gain.gain.setValueAtTime(0.0001, time);
+      gain.gain.linearRampToValueAtTime((isDown ? 0.55 : 0.36) * master, time + 0.004);
+      gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.075);
+      osc.connect(gain).connect(c.destination);
+      osc.start(time); osc.stop(time + 0.085);
+    } else if (soundType === "wood") {
+      // Resonant woodblock / rim tap
+      const osc = c.createOscillator();
+      const bp = c.createBiquadFilter();
+      const gain = c.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(isDown ? 780 : 590, time);
+      bp.type = "bandpass";
+      bp.frequency.setValueAtTime(isDown ? 920 : 710, time);
+      bp.Q.setValueAtTime(5.0, time);
+      gain.gain.setValueAtTime(0.0001, time);
+      gain.gain.linearRampToValueAtTime((isDown ? 0.7 : 0.48) * master, time + 0.002);
+      gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.06);
+      osc.connect(bp).connect(gain).connect(c.destination);
+      osc.start(time); osc.stop(time + 0.07);
+    } else if (soundType === "classic") {
+      // Classic mechanical metronome tick
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      osc.type = "square";
+      osc.frequency.setValueAtTime(isDown ? 1100 : 820, time);
+      gain.gain.setValueAtTime(0.0001, time);
+      gain.gain.linearRampToValueAtTime((isDown ? 0.25 : 0.16) * master, time + 0.001);
+      gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.025);
+      osc.connect(gain).connect(c.destination);
+      osc.start(time); osc.stop(time + 0.03);
+    } else {
+      // Original crisp ping + transient
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(isDown ? 1800 : 1200, time);
+      osc.frequency.exponentialRampToValueAtTime(isDown ? 650 : 480, time + 0.035);
+      gain.gain.setValueAtTime(0.0001, time);
+      gain.gain.linearRampToValueAtTime((isDown ? 0.55 : 0.35) * master, time + 0.002);
+      gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.055);
+      osc.connect(gain).connect(c.destination);
+      osc.start(time); osc.stop(time + 0.065);
+    }
 
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(time);
-    osc.stop(time + 0.075);
-
-    const delayMs = Math.max(0, (time - ctx.currentTime) * 1000);
-    setTimeout(() => {
-      if (running) setBeatLed(beatIdx);
-    }, delayMs);
+    const delayMs = Math.max(0, (time - c.currentTime) * 1000);
+    setTimeout(() => { if (running) setBeatLed(beatIdx); }, delayMs);
   }
 
   function scheduler() {
@@ -336,210 +175,110 @@ const ClickEngine = (function () {
 
   function syncButtons() {
     const btn = $("#click-toggle");
-    if (btn) {
-      btn.classList.toggle("active", running);
-      btn.textContent = running ? `Click 4/4: ${bpm} ON` : (bpm ? `Click 4/4: ${bpm}` : "Click 4/4: —");
-    }
     const curIdx = S.songs.length ? cur() : -1;
+    const curBpm = (curIdx >= 0 && S.songs[curIdx]) ? S.songs[curIdx].bpm : null;
+    const displayBpm = running ? bpm : (curBpm || 120);
+    if (btn) { btn.classList.toggle("active", running); btn.textContent = running ? "Click ON" : "Click"; }
+    const input = $("#bpm-input");
+    if (input && document.activeElement !== input) input.value = String(displayBpm);
+    const sel = $("#click-sound");
+    if (sel) sel.value = soundType;
+    const vol = $("#click-vol");
+    if (vol) vol.value = String(volume);
     document.querySelectorAll(".bpm-pill").forEach((pill) => {
       const idx = +pill.getAttribute("data-song-idx");
+      const s = S.songs[idx];
+      if (s && s.bpm) pill.textContent = `♪ ${s.bpm} BPM`;
       pill.classList.toggle("active", running && idx === curIdx);
     });
   }
 
-  async function start(targetBpm) {
-    const resolved = targetBpm || (S.songs[cur()] && S.songs[cur()].bpm) || null;
-    if (!resolved) {
-      status("No Tempo: BPM in Cue:");
-      return false;
-    }
-    bpm = resolved;
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!ctx) ctx = new AudioCtx();
-    if (ctx.state === "suspended") await ctx.resume();
-
-    stop(false);
-    running = true;
-    beat = 0;
-    nextNoteTime = ctx.currentTime + 0.03;
-    scheduler();
-    timerId = setInterval(scheduler, LOOKAHEAD_MS);
-    syncButtons();
-    status(`Click 4/4 @ ${bpm} BPM`);
-    return true;
-  }
-
-  function stop(updateStatus = true) {
+  function clearLoop() {
     running = false;
     if (timerId) { clearInterval(timerId); timerId = null; }
     clearTimeout(ledTimeout);
     document.querySelectorAll(".beat-led").forEach((el) => el.classList.remove("on"));
+  }
+
+  async function start(targetBpm) {
+    const idx = S.songs.length ? cur() : 0;
+    const resolved = targetBpm || (S.songs[idx] && S.songs[idx].bpm) || 120;
+    bpm = Math.max(30, Math.min(300, Math.round(resolved)));
+    if (S.songs[idx]) S.songs[idx].bpm = bpm;
+    const c = ensureContext();
+    if (c.state === "suspended") await c.resume();
+    clearLoop();
+    running = true; beat = 0;
+    nextNoteTime = c.currentTime + 0.01;
+    scheduleClick(0, nextNoteTime);
+    nextNoteTime += 60 / bpm; beat = 1;
+    scheduler();
+    timerId = setInterval(scheduler, LOOKAHEAD_MS);
     syncButtons();
+    status(`Click 4/4 @ ${bpm} BPM (${soundType})`);
+    return true;
+  }
+
+  function stop(updateStatus = true) {
+    clearLoop(); syncButtons();
     if (updateStatus && S.songs.length) status("Click off");
   }
 
+  function setBpm(nextBpm, opts = {}) {
+    const parsed = Number(nextBpm);
+    if (!Number.isFinite(parsed)) return;
+    const clamped = Math.max(30, Math.min(300, Math.round(parsed)));
+    const idx = S.songs.length ? cur() : 0;
+    const song = S.songs[idx];
+    bpm = clamped;
+    if (song) { song.bpm = clamped; sv(KEY, JSON.stringify(S.songs)); }
+    if (running && ctx) nextNoteTime = Math.min(nextNoteTime, ctx.currentTime + 60 / clamped);
+    syncButtons();
+    if (!opts.silent) status(running ? `Click 4/4 @ ${clamped} BPM` : `Tempo set to ${clamped} BPM`);
+  }
+
+  function adjustBpm(delta) {
+    const idx = S.songs.length ? cur() : 0;
+    const base = (running && bpm) || (S.songs[idx] && S.songs[idx].bpm) || 120;
+    setBpm(base + delta);
+  }
+
+  function setSound(nextSound) {
+    if (["soft", "wood", "classic", "ping"].includes(nextSound)) {
+      soundType = nextSound;
+      sv(SOUND_KEY, soundType);
+      if (running) scheduleClick(0, ensureContext().currentTime + 0.01);
+      status(`Click sound: ${soundType}`);
+    }
+  }
+
+  function setVolume(nextVol) {
+    const v = Math.max(0.05, Math.min(1, Number(nextVol)));
+    if (!Number.isFinite(v)) return;
+    volume = v;
+    sv(VOL_KEY, String(volume));
+  }
+
   async function toggleForSong(songIdx) {
-    const song = S.songs[songIdx];
-    const songBpm = song && song.bpm;
-    if (!songBpm) {
-      status("No Tempo: BPM in Cue:");
-      return;
-    }
-    if (running && bpm === songBpm) {
-      stop();
-    } else {
-      await start(songBpm);
-    }
+    const songBpm = (S.songs[songIdx] && S.songs[songIdx].bpm) || 120;
+    if (running && bpm === songBpm) stop(); else await start(songBpm);
   }
 
   async function toggleCurrent() {
-    if (running) {
-      stop();
-      return;
-    }
+    if (running) { stop(); return; }
     const idx = S.songs.length ? cur() : 0;
-    await start(S.songs[idx] && S.songs[idx].bpm);
+    const inputBpm = parseInt($("#bpm-input")?.value, 10);
+    await start((S.songs[idx] && S.songs[idx].bpm) || (Number.isFinite(inputBpm) ? inputBpm : 120));
   }
 
   function syncSongBpm(songIdx) {
-    const song = S.songs[songIdx];
-    bpm = song ? song.bpm : null;
-    if (running && !bpm) stop();
-    else syncButtons();
+    const nextBpm = S.songs[songIdx] ? S.songs[songIdx].bpm : null;
+    if (running && nextBpm) bpm = nextBpm;
+    syncButtons();
   }
 
-  return { start, stop, toggleForSong, toggleCurrent, syncSongBpm, isRunning: () => running };
+  return { start, stop, setBpm, adjustBpm, setSound, setVolume, toggleForSong, toggleCurrent, syncSongBpm };
 })();
-
-/* Chord Engines: Ukulele (g-C-E-A) & Guitar (E-A-D-G-B-E), -1 = mute, 0 = open */
-const UKE_CHORDS = {
-  "C":[0,0,0,3],"Cm":[0,3,3,3],"C7":[0,0,0,1],"Cmaj7":[0,0,0,2],"Cm7":[3,3,3,3],"Csus4":[0,0,1,3],"Csus2":[0,2,3,3],"Cdim":[2,3,2,3],"Caug":[1,0,0,3],"C6":[0,0,0,0],
-  "C#":[1,1,1,4],"Db":[1,1,1,4],"C#m":[1,1,0,4],"Dbm":[1,1,0,4],"C#7":[1,1,1,2],"Db7":[1,1,1,2],
-  "D":[2,2,2,0],"Dm":[2,2,1,0],"D7":[2,2,2,3],"Dmaj7":[2,2,2,4],"Dm7":[2,2,1,3],"Dsus4":[0,2,3,0],"Dsus2":[2,2,0,0],"Ddim":[1,2,1,2],"D6":[2,2,2,2],
-  "D#":[0,3,3,1],"Eb":[0,3,3,1],"D#m":[3,3,2,1],"Ebm":[3,3,2,1],"Eb7":[3,3,3,4],"Ebm7":[3,2,1,1],
-  "E":[1,4,0,2],"Em":[0,4,3,2],"E7":[1,2,0,2],"Emaj7":[1,3,0,2],"Em7":[0,2,0,2],"Esus4":[2,4,0,2],"Edim":[2,3,2,3],
-  "F":[2,0,1,0],"Fm":[1,0,1,3],"F7":[2,3,1,3],"Fmaj7":[2,4,1,3],"Fm7":[1,3,1,3],"Fsus4":[3,0,1,1],"Fsus2":[2,0,1,3],"F6":[2,2,1,3],
-  "F#":[3,1,2,1],"Gb":[3,1,2,1],"F#m":[2,1,2,0],"Gbm":[2,1,2,0],"F#7":[3,4,2,4],"F#m7":[2,4,2,4],
-  "G":[0,2,3,2],"Gm":[0,2,3,1],"G7":[0,2,1,2],"Gmaj7":[0,2,2,2],"Gm7":[0,2,1,1],"Gsus4":[0,2,3,3],"Gsus2":[0,2,3,0],"Gdim":[0,1,0,1],"G6":[0,2,0,2],
-  "G#":[5,3,4,3],"Ab":[5,3,4,3],"G#m":[4,3,4,2],"Abm":[4,3,4,2],"Ab7":[1,3,2,3],"Abmaj7":[5,3,3,3],
-  "A":[2,1,0,0],"Am":[2,0,0,0],"A7":[0,1,0,0],"Amaj7":[1,1,0,0],"Am7":[0,0,0,0],"Asus4":[2,2,0,0],"Asus2":[2,4,0,0],"Adim":[2,3,2,3],"A6":[2,4,2,4],
-  "A#":[3,2,1,1],"Bb":[3,2,1,1],"A#m":[3,1,1,1],"Bbm":[3,1,1,1],"Bb7":[1,2,1,1],"Bbmaj7":[3,2,1,3],"Bbm7":[1,1,1,1],
-  "B":[4,3,2,2],"Bm":[4,2,2,2],"B7":[2,3,2,2],"Bmaj7":[3,3,2,2],"Bm7":[2,2,2,2],"Bsus4":[4,4,2,2],
-  "G/B":[0,2,3,2],"C/G":[0,0,0,3],"Am/E":[2,0,0,0],"F/A":[2,0,1,0],"D/F#":[2,2,2,0],"Em/B":[0,4,3,2]
-};
-
-const GUITAR_CHORDS = {
-  "C":[-1,3,2,0,1,0],"Cm":[-1,3,5,5,4,3],"C7":[-1,3,2,3,1,0],"Cmaj7":[-1,3,2,0,0,0],"Cm7":[-1,3,5,3,4,3],"Csus4":[-1,3,3,0,1,1],"Csus2":[-1,3,0,0,1,-1],"Cdim":[-1,3,4,2,4,-1],"Caug":[-1,3,2,1,1,0],"C6":[-1,3,2,2,1,0],
-  "C#":[-1,4,6,6,6,4],"Db":[-1,4,6,6,6,4],"C#m":[-1,4,6,6,5,4],"Dbm":[-1,4,6,6,5,4],"C#7":[-1,4,3,4,2,-1],"Db7":[-1,4,3,4,2,-1],
-  "D":[-1,-1,0,2,3,2],"Dm":[-1,-1,0,2,3,1],"D7":[-1,-1,0,2,1,2],"Dmaj7":[-1,-1,0,2,2,2],"Dm7":[-1,-1,0,2,1,1],"Dsus4":[-1,-1,0,2,3,3],"Dsus2":[-1,-1,0,2,3,0],"Ddim":[-1,-1,0,1,0,1],"D6":[-1,-1,0,2,0,2],
-  "D#":[-1,6,8,8,8,6],"Eb":[-1,6,8,8,8,6],"D#m":[-1,6,8,8,7,6],"Ebm":[-1,6,8,8,7,6],"Eb7":[-1,6,5,6,4,-1],"Ebm7":[-1,-1,1,3,2,2],
-  "E":[0,2,2,1,0,0],"Em":[0,2,2,0,0,0],"E7":[0,2,0,1,0,0],"Emaj7":[0,2,1,1,0,0],"Em7":[0,2,2,0,3,0],"Esus4":[0,2,2,2,0,0],"Edim":[0,1,2,0,-1,-1],
-  "F":[1,3,3,2,1,1],"Fm":[1,3,3,1,1,1],"F7":[1,3,1,2,1,1],"Fmaj7":[-1,-1,3,2,1,0],"Fm7":[1,3,1,1,1,1],"Fsus4":[1,3,3,3,1,1],"Fsus2":[1,3,3,0,1,1],"F6":[1,3,3,2,3,1],
-  "F#":[2,4,4,3,2,2],"Gb":[2,4,4,3,2,2],"F#m":[2,4,4,2,2,2],"Gbm":[2,4,4,2,2,2],"F#7":[2,4,2,3,2,2],"F#m7":[2,4,2,2,2,2],
-  "G":[3,2,0,0,0,3],"Gm":[3,5,5,3,3,3],"G7":[3,2,0,0,0,1],"Gmaj7":[3,2,0,0,0,2],"Gm7":[3,5,3,3,3,3],"Gsus4":[3,3,0,0,1,3],"Gsus2":[3,0,0,2,3,3],"Gdim":[-1,-1,5,6,5,6],"G6":[3,2,0,0,0,0],
-  "G#":[4,6,6,5,4,4],"Ab":[4,6,6,5,4,4],"G#m":[4,6,6,4,4,4],"Abm":[4,6,6,4,4,4],"Ab7":[4,6,4,5,4,4],"Abmaj7":[4,6,5,5,4,4],
-  "A":[-1,0,2,2,2,0],"Am":[-1,0,2,2,1,0],"A7":[-1,0,2,0,2,0],"Amaj7":[-1,0,2,1,2,0],"Am7":[-1,0,2,0,1,0],"Asus4":[-1,0,2,2,3,0],"Asus2":[-1,0,2,2,0,0],"Adim":[-1,0,1,2,1,-1],"A6":[-1,0,2,2,2,2],
-  "A#":[-1,1,3,3,3,1],"Bb":[-1,1,3,3,3,1],"A#m":[-1,1,3,3,2,1],"Bbm":[-1,1,3,3,2,1],"Bb7":[-1,1,3,1,3,1],"Bbmaj7":[-1,1,3,2,3,1],"Bbm7":[-1,1,3,1,2,1],
-  "B":[-1,2,4,4,4,2],"Bm":[-1,2,4,4,3,2],"B7":[-1,2,1,2,0,2],"Bmaj7":[-1,2,4,3,4,2],"Bm7":[-1,2,4,2,3,2],"Bsus4":[-1,2,4,4,5,2],
-  "G/B":[-1,2,0,0,0,3],"C/G":[3,3,2,0,1,0],"Am/E":[0,0,2,2,1,0],"F/A":[-1,0,3,2,1,1],"D/F#":[2,0,0,2,3,2],"Em/B":[-1,2,2,0,0,0]
-};
-
-function ld(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-function sv(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-function clr(k) { try { localStorage.removeItem(k); } catch (e) {} }
-function getInst() { return ld(INST_KEY) === "guitar" ? "guitar" : "ukulele"; }
-function setInst(inst) { sv(INST_KEY, inst === "guitar" ? "guitar" : "ukulele"); }
-function norm(s) { return s.replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim().toLowerCase(); }
-function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
-function isChord(l) { const t = l.trim().split(/\s+/); return t[0] !== "" && t.every((x) => CH.test(x)); }
-
-function chordDict(inst) { return inst === "guitar" ? GUITAR_CHORDS : UKE_CHORDS; }
-function tuningLabel(inst) { return inst === "guitar" ? "E-A-D-G-B-E" : "g-C-E-A"; }
-
-function normalizeChordName(raw, inst = getInst()) {
-  const dict = chordDict(inst);
-  let c = String(raw || "").replace(/[()]/g, "").trim();
-  if (!c || /^N\.?C\.?$/i.test(c)) return "";
-  if (dict[c]) return c;
-  const slashBase = c.split("/")[0];
-  if (dict[slashBase]) return slashBase;
-  const stripped = slashBase.replace(/(add\d+|maj\d+|min\d+|\d+)$/, "");
-  if (dict[stripped]) return stripped;
-  const rootMatch = stripped.match(/^[A-G][#b]?/);
-  return rootMatch && dict[rootMatch[0]] ? rootMatch[0] : "";
-}
-
-function renderChordSvg(chordName, inst = getInst(), opts = {}) {
-  const key = normalizeChordName(chordName, inst);
-  const frets = key ? chordDict(inst)[key] : null;
-  const width = opts.width || 96;
-  const height = opts.height || 110;
-  const strings = inst === "guitar" ? 6 : 4;
-  const fretCount = 4;
-  const padL = 18, padR = 10, padT = 20, padB = 10;
-  const gridW = width - padL - padR;
-  const gridH = height - padT - padB;
-
-  if (!frets) {
-    return `<svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" aria-hidden="true">`
-      + `<text x="${width / 2}" y="${height / 2 + 4}" text-anchor="middle" fill="#8b99a8" font-size="11" font-family="JetBrains Mono,monospace">No chart</text></svg>`;
-  }
-
-  const positive = frets.filter((f) => f > 0);
-  const maxF = Math.max(0, ...positive);
-  const minF = Math.min(...positive);
-  const baseFret = maxF > 4 ? Math.max(1, minF) : 1;
-
-  let svg = `<svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${esc(chordName)} ${inst} chord">`;
-  if (baseFret === 1) {
-    svg += `<rect x="${padL}" y="${padT - 3}" width="${gridW}" height="4" rx="1" fill="#eef2f7"/>`;
-  } else {
-    svg += `<text x="${padL - 3}" y="${padT + gridH / fretCount * 0.65}" text-anchor="end" fill="#9aa4b2" font-size="10" font-family="JetBrains Mono,monospace">${baseFret}fr</text>`;
-  }
-
-  for (let f = 0; f <= fretCount; f++) {
-    const y = padT + (gridH / fretCount) * f;
-    svg += `<line x1="${padL}" y1="${y}" x2="${padL + gridW}" y2="${y}" stroke="rgba(238,242,247,0.28)" stroke-width="1"/>`;
-  }
-  for (let s = 0; s < strings; s++) {
-    const x = padL + (gridW / (strings - 1)) * s;
-    svg += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + gridH}" stroke="rgba(238,242,247,0.65)" stroke-width="1.2"/>`;
-    const fret = frets[s];
-    if (fret < 0) {
-      svg += `<text x="${x}" y="${padT - 6}" text-anchor="middle" fill="#ff4d4f" font-size="11" font-weight="700">×</text>`;
-    } else if (fret === 0) {
-      svg += `<circle cx="${x}" cy="${padT - 8}" r="3.2" fill="none" stroke="#22e584" stroke-width="1.5"/>`;
-    } else {
-      const rel = fret - baseFret + 1;
-      if (rel >= 1 && rel <= fretCount) {
-        const cy = padT + (gridH / fretCount) * (rel - 0.5);
-        const r = Math.min(gridW / (strings * 2.1), 6.5);
-        svg += `<circle cx="${x}" cy="${cy}" r="${r}" fill="#f2b84b"/>`;
-      }
-    }
-  }
-  svg += `</svg>`;
-  return svg;
-}
-
-function extractSongChords(lines) {
-  const seen = new Set();
-  const list = [];
-  for (const l of lines || []) {
-    if (!isChord(l)) continue;
-    const parts = l.trim().split(/\s+/);
-    for (const tok of parts) {
-      if (!CH.test(tok)) continue;
-      const clean = tok.replace(/[()]/g, "");
-      if (!clean || /^N\.?C\.?$/i.test(clean) || /^[x|%]/.test(clean)) continue;
-      if (!seen.has(clean)) {
-        seen.add(clean);
-        list.push(clean);
-      }
-    }
-  }
-  return list;
-}
 
 function parseSongsTxt(raw) {
   const normalized = raw.replace(/\r\n?/g, "\n");
@@ -547,410 +286,42 @@ function parseSongsTxt(raw) {
   const firstMatch = DIVIDER_RE.exec(normalized);
   const body = firstMatch ? normalized.slice(firstMatch.index + firstMatch[0].length) : normalized;
   const chunks = body.split(/^[ \t]*_{4,}[ \t]*$/gm).map((c) => c.trim()).filter(Boolean);
-
   const songs = [];
-  const extraUgUrls = [];
-
   for (const chunk of chunks) {
     const lines = chunk.split("\n").map((l) => l.replace(/\s+$/g, ""));
     let i = 0;
     while (i < lines.length && !lines[i].trim()) i++;
     if (i >= lines.length) continue;
-
     const title = lines[i++].trim();
     let cue = "";
     while (i < lines.length && !lines[i].trim()) i++;
-
     if (i < lines.length) {
-      const candidate = lines[i].trim();
-      const cueMatch = candidate.match(/^cue:\s*(.+)$/i);
-      if (cueMatch) {
-        cue = cueMatch[1].trim();
-        i++;
-      } else if (/^\(.*\)$/.test(candidate)) {
-        cue = candidate.slice(1, -1).trim();
-        i++;
-      }
+      const m = lines[i].trim().match(/^cue:\s*(.+)$/i);
+      if (m) { cue = m[1].trim(); i++; }
     }
-
-    const contentLines = [];
-    let ugUrl = "";
-    for (; i < lines.length; i++) {
-      const tr = lines[i].trim();
-      if (UG_RE.test(tr)) {
-        if (!ugUrl && contentLines.length === 0) ugUrl = tr;
-        else extraUgUrls.push(tr);
-      } else {
-        contentLines.push(lines[i]);
-      }
-    }
-    while (contentLines.length && !contentLines[0].trim()) contentLines.shift();
-    while (contentLines.length && !contentLines[contentLines.length - 1].trim()) contentLines.pop();
-
-    const bpm = parseTempoBpm(cue);
-    songs.push({ title, cue, bpm, lines: contentLines, ugUrl, hasUg: !!ugUrl });
+    const contentLines = lines.slice(i);
+    songs.push({ title, cue, bpm: parseTempoBpm(cue), lines: contentLines });
   }
-
-  return { songs, extraUgUrls };
+  return { songs };
 }
 
 function lineHtml(l) {
   if (!l.trim()) return "\n";
   if (/^\s*\[.*\]\s*$/.test(l)) return '<span class="t">' + esc(l) + "</span>\n";
-  if (isChord(l)) {
-    return esc(l).replace(CHORD_TOKEN_RE, (m) => {
-      const raw = m.replace(/[()]/g, "");
-      if (!normalizeChordName(raw, "ukulele") && !normalizeChordName(raw, "guitar")) return m;
-      return `<span class="c" tabindex="0" data-chord="${esc(raw)}">${m}</span>`;
-    }) + "\n";
-  }
   return esc(l) + "\n";
-}
-
-function parseUgUrl(url) {
-  try {
-    const u = new URL(url.trim());
-    if (!/ultimate-guitar\.com$/i.test(u.hostname)) return null;
-    const parts = u.pathname.split("/").filter(Boolean);
-    if (parts[0] === "tab" && parts.length >= 3) {
-      const toTitle = (str) => decodeURIComponent(str)
-        .replace(/[-_]+/g, " ")
-        .trim()
-        .replace(/\b\w/g, (c) => c.toUpperCase());
-      const artist = toTitle(parts[1]);
-      const slug = parts[2].replace(/-\d+$/, "").replace(/-(chords|tabs|ukulele|bass|power|guitar-pro|official|ver-\d+)$/gi, "");
-      return { artist, title: toTitle(slug), url: u.href };
-    }
-    return { artist: "", title: "", url: u.href };
-  } catch (e) {
-    return null;
-  }
-}
-
-function decodeUgContent(raw) {
-  const txt = document.createElement("textarea");
-  txt.innerHTML = raw;
-  const clean = txt.value.replace(/\r/g, "").replace(/\[\/?ch\]/gi, "").replace(/\[\/?tab\]/gi, "");
-  const lines = clean.split("\n").map((l) => l.replace(/\s+$/g, ""));
-  while (lines.length && !lines[0].trim()) lines.shift();
-  while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
-  return lines;
-}
-
-function extractFromUgHtml(html) {
-  const doc = new DOMParser().parseFromString(html, "text/html");
-  const storeEl = doc.querySelector(".js-store");
-  if (storeEl) {
-    const rawAttr = storeEl.getAttribute("data-content");
-    if (rawAttr) {
-      const data = JSON.parse(rawAttr);
-      const page = data?.store?.page?.data;
-      const wiki = page?.tab_view?.wiki_tab;
-      if (wiki?.content) {
-        const meta = page.tab_view.meta || {};
-        const tabInfo = page.tab || {};
-        const cueParts = [];
-        if (meta.capo) cueParts.push("Capo " + meta.capo);
-        if (meta.tonality) cueParts.push("Key: " + meta.tonality);
-        return {
-          title: tabInfo.song_name || "",
-          artist: tabInfo.artist_name || "",
-          cue: cueParts.join(", "),
-          lines: decodeUgContent(wiki.content)
-        };
-      }
-    }
-  }
-  const m = html.match(/"wiki_tab"\s*:\s*\{[\s\S]*?"content"\s*:\s*"((?:\\.|[^"\\])*)"/);
-  if (m && m[1]) {
-    return { title: "", artist: "", cue: "", lines: decodeUgContent(JSON.parse('"' + m[1] + '"')) };
-  }
-  throw new Error("Could not parse UG page");
-}
-
-async function fetchUgTab(url) {
-  const proxies = [
-    (u) => "https://api.allorigins.win/raw?url=" + encodeURIComponent(u),
-    (u) => "https://corsproxy.io/?" + encodeURIComponent(u),
-    (u) => "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(u)
-  ];
-  for (const makeUrl of proxies) {
-    try {
-      const res = await fetch(makeUrl(url));
-      if (!res.ok) continue;
-      const html = await res.text();
-      if (html && html.length > 500) return extractFromUgHtml(html);
-    } catch (e) {}
-  }
-  throw new Error("Proxy blocked by UG");
-}
-
-async function resolveSongsTxtUgLinks(parsed) {
-  const songs = parsed.songs;
-  let updated = false;
-
-  for (let i = 0; i < songs.length; i++) {
-    if (songs[i].ugUrl && !songs[i].lines.length) {
-      status("Pulling UG: " + songs[i].title + "…");
-      try {
-        const fetched = await fetchUgTab(songs[i].ugUrl);
-        songs[i].lines = fetched.lines;
-        if (!songs[i].cue && fetched.cue) {
-          songs[i].cue = fetched.cue;
-          songs[i].bpm = parseTempoBpm(fetched.cue);
-        }
-        updated = true;
-      } catch (e) {}
-    }
-  }
-
-  for (const u of parsed.extraUgUrls) {
-    const info = parseUgUrl(u);
-    const label = info?.title || "UG link";
-    status("Pulling UG: " + label + "…");
-    try {
-      const f = await fetchUgTab(u);
-      const title = f.title
-        ? (f.artist ? `${f.title} (${f.artist})` : f.title)
-        : (info?.title ? (info.artist ? `${info.title} (${info.artist})` : info.title) : "UG Song");
-      const cue = f.cue || "";
-      songs.push({ title, cue, bpm: parseTempoBpm(cue), lines: f.lines, ugUrl: u, addedViaUg: true, hasUg: true });
-      updated = true;
-    } catch (e) {
-      if (info?.title) {
-        const fallbackTitle = info.artist ? `${info.title} (${info.artist})` : info.title;
-        songs.push({ title: fallbackTitle, cue: "", bpm: null, lines: [], ugUrl: u, addedViaUg: true, hasUg: true });
-        updated = true;
-      }
-    }
-  }
-
-  if (updated) {
-    sv(KEY, JSON.stringify(songs));
-    start(songs, "");
-  }
-}
-
-function openUgModal() {
-  stop("Paused");
-  const sel = $("#ug-target");
-  sel.innerHTML = '<option value="__new__">+ Add as new song at end of setlist</option>' +
-    S.songs.map((s, i) => `<option value="${i}">Replace #${i + 1}: ${esc(s.title)}${s.lines.length ? "" : " (empty)"}</option>`).join("");
-  $("#ug-url").value = ""; $("#ug-title").value = ""; $("#ug-cue").value = ""; $("#ug-body").value = "";
-  $("#ug-parsed-info").textContent = ""; $("#ug-err").textContent = "";
-  $("#ug-fallback").style.display = "none";
-  $("#ug-save").disabled = false; $("#ug-save").textContent = "Pull & Add";
-  $("#ug-modal").classList.add("open");
-  $("#ug-url").focus();
-}
-
-function closeUgModal() { $("#ug-modal").classList.remove("open"); }
-
-function deleteUgSong(idx) {
-  const song = S.songs[idx];
-  if (!song || !confirm(`Remove "${song.title}"?`)) return;
-  if (song.addedViaUg) S.songs.splice(idx, 1);
-  else { S.songs[idx].lines = []; delete S.songs[idx].ugUrl; delete S.songs[idx].hasUg; }
-  sv(KEY, JSON.stringify(S.songs));
-  start(S.songs, "");
-  goTo(Math.min(idx, S.songs.length - 1));
-}
-
-$("#ug-url").addEventListener("input", function () {
-  const info = parseUgUrl(this.value);
-  const hint = $("#ug-parsed-info");
-  $("#ug-err").textContent = "";
-  if (!info) { hint.textContent = ""; return; }
-  if (info.title) {
-    hint.textContent = `Detected: "${info.title}"${info.artist ? " by " + info.artist : ""}`;
-    const nTitle = norm(info.title);
-    const matchIdx = S.songs.findIndex((s) => {
-      const sNorm = norm(s.title);
-      return sNorm === nTitle || sNorm.includes(nTitle) || nTitle.includes(sNorm.replace(/\s*\(.*?\)\s*/g, ""));
-    });
-    if (matchIdx >= 0) {
-      $("#ug-target").value = String(matchIdx);
-      $("#ug-title").value = S.songs[matchIdx].title;
-      if (S.songs[matchIdx].cue) $("#ug-cue").value = S.songs[matchIdx].cue;
-    } else {
-      $("#ug-target").value = "__new__";
-      $("#ug-title").value = info.artist ? `${info.title} (${info.artist})` : info.title;
-    }
-  }
-});
-
-$("#ug-cancel").onclick = closeUgModal;
-$("#ug-modal").addEventListener("click", function (e) { if (e.target === this) closeUgModal(); });
-
-$("#ug-save").onclick = async function () {
-  const url = $("#ug-url").value.trim();
-  const fallbackText = $("#ug-body").value.trim();
-  const btn = $("#ug-save"), errEl = $("#ug-err");
-  errEl.textContent = "";
-  if (!url && !fallbackText) { errEl.textContent = "Paste an Ultimate Guitar URL first."; return; }
-
-  let fetched = null;
-  if (fallbackText) {
-    fetched = { title: "", artist: "", cue: "", lines: decodeUgContent(fallbackText) };
-  } else {
-    btn.disabled = true; btn.textContent = "Pulling…";
-    try {
-      fetched = await fetchUgTab(url);
-    } catch (e) {
-      btn.disabled = false; btn.textContent = "Save";
-      errEl.textContent = "UG blocked automatic browser pull. Open the link, copy the chords, and paste below:";
-      $("#ug-fallback").style.display = "block";
-      $("#ug-body").focus();
-      return;
-    }
-  }
-  btn.disabled = false; btn.textContent = "Pull & Add";
-
-  const title = $("#ug-title").value.trim() || (fetched.title ? (fetched.artist ? `${fetched.title} (${fetched.artist})` : fetched.title) : "UG Song");
-  const cue = $("#ug-cue").value.trim() || fetched.cue || "";
-  const bpm = parseTempoBpm(cue);
-  const target = $("#ug-target").value;
-  let jumpIdx = 0;
-
-  if (target === "__new__") {
-    S.songs.push({ title, cue, bpm, lines: fetched.lines, ugUrl: url, addedViaUg: true, hasUg: true });
-    jumpIdx = S.songs.length - 1;
-  } else {
-    jumpIdx = +target;
-    const mergedCue = cue || S.songs[jumpIdx].cue;
-    S.songs[jumpIdx] = {
-      title,
-      cue: mergedCue,
-      bpm: parseTempoBpm(mergedCue),
-      lines: fetched.lines,
-      ugUrl: url || S.songs[jumpIdx].ugUrl,
-      addedViaUg: S.songs[jumpIdx].addedViaUg || false,
-      hasUg: true
-    };
-  }
-  sv(KEY, JSON.stringify(S.songs));
-  closeUgModal();
-  start(S.songs, "");
-  goTo(jumpIdx);
-  status(`Added "${title}"`);
-};
-
-/* Hover / Focus / Tap Chord Popover */
-const chordTip = $("#chord-tip");
-let pinnedChordEl = null;
-let activeTipChord = "";
-let activeTipAnchor = null;
-let activeTipCoords = null;
-
-function renderChordTipContent(chordName, inst) {
-  const mapped = normalizeChordName(chordName, inst);
-  const frets = mapped ? chordDict(inst)[mapped] : null;
-  const fretText = frets ? frets.map((f) => (f < 0 ? "X" : String(f))).join("-") + ` (${tuningLabel(inst)})` : "Unmapped";
-  chordTip.innerHTML = `<div class="tip-head"><span class="tip-title">${esc(chordName)}</span>`
-    + `<div class="tip-inst">`
-    + `<button type="button" data-tip-inst="guitar" class="${inst === "guitar" ? "active" : ""}">Guitar</button>`
-    + `<button type="button" data-tip-inst="ukulele" class="${inst === "ukulele" ? "active" : ""}">Uke</button>`
-    + `</div></div>`
-    + renderChordSvg(chordName, inst, { width: 96, height: 110 })
-    + `<div class="tip-sub">${esc(fretText)}</div>`;
-}
-
-function positionChordTip(anchorEl, coords) {
-  const rect = anchorEl ? anchorEl.getBoundingClientRect() : null;
-  const tipRect = chordTip.getBoundingClientRect();
-  let x = (coords ? coords.x : (rect ? rect.left + rect.width / 2 : 100)) - tipRect.width / 2;
-  let y = (rect ? rect.top : (coords ? coords.y : 100)) - tipRect.height - 10;
-  if (y < 56) y = (rect ? rect.bottom : (coords ? coords.y : 100)) + 10;
-  x = Math.max(8, Math.min(innerWidth - tipRect.width - 8, x));
-  y = Math.max(8, Math.min(innerHeight - tipRect.height - 8, y));
-  chordTip.style.left = x + "px";
-  chordTip.style.top = y + "px";
-}
-
-function showChordTip(chordName, anchorEl, clientX, clientY, inst = getInst()) {
-  activeTipChord = chordName;
-  activeTipAnchor = anchorEl || null;
-  activeTipCoords = (clientX != null && clientY != null) ? { x: clientX, y: clientY } : null;
-  renderChordTipContent(chordName, inst);
-  chordTip.classList.add("open");
-  chordTip.setAttribute("aria-hidden", "false");
-  positionChordTip(activeTipAnchor, activeTipCoords);
-}
-
-function hideChordTip() {
-  chordTip.classList.remove("open");
-  chordTip.setAttribute("aria-hidden", "true");
-  pinnedChordEl = null;
-  activeTipChord = "";
-  activeTipAnchor = null;
-  activeTipCoords = null;
-}
-
-chordTip.addEventListener("click", (e) => {
-  const btn = e.target.closest("[data-tip-inst]");
-  if (!btn || !activeTipChord) return;
-  const nextInst = btn.getAttribute("data-tip-inst");
-  setInst(nextInst);
-  syncInstrumentUI(nextInst);
-  renderChordTipContent(activeTipChord, nextInst);
-  positionChordTip(activeTipAnchor, activeTipCoords);
-});
-
-function syncInstrumentUI(inst) {
-  document.querySelectorAll(".chord-strip-wrap").forEach((wrap) => {
-    const chords = JSON.parse(wrap.getAttribute("data-chords") || "[]");
-    const labelEl = wrap.querySelector(".chord-strip-label");
-    if (labelEl) labelEl.textContent = `${inst === "guitar" ? "Guitar" : "Ukulele"} Chords (${tuningLabel(inst)})`;
-    wrap.querySelectorAll(".inst-btn").forEach((b) => {
-      b.classList.toggle("active", b.getAttribute("data-inst") === inst);
-    });
-    const strip = wrap.querySelector(".chord-strip");
-    if (strip) {
-      strip.innerHTML = chords.map((ch) =>
-        `<button type="button" class="chord-chip" data-chord="${esc(ch)}"><span class="chord-chip-name">${esc(ch)}</span>${renderChordSvg(ch, inst, { width: 96, height: 110 })}</button>`
-      ).join("");
-    }
-  });
 }
 
 function start(songs, warn) {
   S.songs = songs.map((s) => ({ ...s, bpm: s.bpm != null ? s.bpm : parseTempoBpm(s.cue) }));
   S.speed = +ld("speed") || 40;
   S.fs = +ld("fs") || 20;
-  const inst = getInst();
-
   const opts = S.songs.map((s, i) => `<option value="${i}">${i + 1}. ${esc(s.title)}</option>`).join("");
   const secs = S.songs.map((s, i) => {
     const body = s.lines && s.lines.length ? s.lines.map(lineHtml).join("") : "";
-    const chords = extractSongChords(s.lines);
-    const stripHtml = chords.length
-      ? `<div class="chord-strip-wrap" data-chords="${esc(JSON.stringify(chords))}">`
-        + `<div class="chord-strip-bar"><span class="chord-strip-label">${inst === "guitar" ? "Guitar" : "Ukulele"} Chords (${tuningLabel(inst)})</span>`
-        + `<div class="inst-switch" role="group" aria-label="Chord chart instrument">`
-        + `<button type="button" class="inst-btn ${inst === "guitar" ? "active" : ""}" data-inst="guitar">Guitar</button>`
-        + `<button type="button" class="inst-btn ${inst === "ukulele" ? "active" : ""}" data-inst="ukulele">Ukulele</button>`
-        + `</div></div>`
-        + `<div class="chord-strip" aria-label="Chords for ${esc(s.title)}">`
-        + chords.map((ch) => `<button type="button" class="chord-chip" data-chord="${esc(ch)}"><span class="chord-chip-name">${esc(ch)}</span>${renderChordSvg(ch, inst, { width: 96, height: 110 })}</button>`).join("")
-        + `</div></div>`
-      : "";
-    let ugControls = "";
-    if (s.hasUg || s.addedViaUg || s.ugUrl) {
-      const linkHtml = s.ugUrl ? `<a class="ug-ref" href="${esc(s.ugUrl)}" target="_blank" rel="noopener">UG ↗</a>` : "";
-      const delLabel = s.addedViaUg ? "Delete" : "Clear UG";
-      ugControls = `<div class="ug-actions-inline">${linkHtml}<button type="button" class="del-ug" data-idx="${i}">${delLabel}</button></div>`;
-    }
     const cueRow = (s.cue || s.bpm)
-      ? `<div class="cue-row">`
-        + (s.cue ? `<div class="cue">${esc(s.cue)}</div>` : "")
-        + (s.bpm ? `<button type="button" class="bpm-pill" data-song-idx="${i}" title="Toggle 4/4 click at ${s.bpm} BPM">♪ ${s.bpm} BPM</button>` : "")
-        + `</div>`
+      ? `<div class="cue-row">${s.cue ? `<div class="cue">${esc(s.cue)}</div>` : ""}${s.bpm ? `<button type="button" class="bpm-pill" data-song-idx="${i}">♪ ${s.bpm} BPM</button>` : ""}</div>`
       : "";
-    return `<section class="song" id="s${i}"><div class="song-head"><h2>${esc(s.title)}</h2>${ugControls}</div>`
-      + cueRow
-      + stripHtml
-      + (body ? `<div class="body">${body}</div>` : `<div class="know">${i < 6 ? "You know this." : "—"}</div>`)
-      + `<div class="end"></div></section>`;
+    return `<section class="song" id="s${i}"><div class="song-head"><h2>${esc(s.title)}</h2></div>${cueRow}${body ? `<div class="body">${body}</div>` : `<div class="know">—</div>`}<div class="end"></div></section>`;
   }).join("");
 
   $("#app").innerHTML =
@@ -958,94 +329,67 @@ function start(songs, warn) {
     + (warn ? `<p style="padding:8px 16px;color:var(--ch)">${esc(warn)}</p>` : "")
     + secs
     + `<div class="bar"><button id="prev" aria-label="Previous song">⏮</button><button id="pp" class="go">Play</button><button id="next" aria-label="Next song">⏭</button>`
-    + `<button id="click-toggle" class="click-btn" type="button">Click 4/4: —</button>`
-    + `<div class="beat-leds" aria-hidden="true"><span class="beat-led accent"></span><span class="beat-led"></span><span class="beat-led"></span><span class="beat-led"></span></div>`
-    + `<button id="sd" aria-label="Slower">−</button><span id="sp"></span><button id="su" aria-label="Faster">+</button>`
+    + `<div class="click-group"><button id="bpm-dn" class="bpm-adj" type="button" aria-label="Tempo slower">−</button>`
+    + `<input id="bpm-input" class="bpm-input" type="number" min="30" max="300" step="1" value="120" aria-label="BPM">`
+    + `<button id="bpm-up" class="bpm-adj" type="button" aria-label="Tempo faster">+</button>`
+    + `<button id="click-toggle" class="click-btn" type="button">Click</button>`
+    + `<button id="tap-btn" class="tap-btn" type="button">Tap</button>`
+    + `<select id="click-sound" class="click-sound-sel" aria-label="Click sound"><option value="soft">Soft</option><option value="wood">Wood</option><option value="classic">Classic</option><option value="ping">Ping</option></select>`
+    + `<input id="click-vol" class="click-vol" type="range" min="0.05" max="1" step="0.05" value="0.45" aria-label="Click volume">`
+    + `<div class="beat-leds" aria-hidden="true"><span class="beat-led accent"></span><span class="beat-led"></span><span class="beat-led"></span><span class="beat-led"></span></div></div>`
+    + `<button id="sd" aria-label="Scroll slower">−</button><span id="sp"></span><button id="su" aria-label="Scroll faster">+</button>`
     + `<button id="fd" aria-label="Smaller text">A−</button><button id="fu" aria-label="Larger text">A+</button><button id="th" aria-label="Toggle light or dark">◐</button>`
-    + `<button class="link" id="open-wtune">WTune</button><button class="link" id="add-ug">+ UG Link</button><button class="link" id="reload-txt">Reload txt</button></div>`;
+    + `<button class="link" id="reload-txt">Reload txt</button></div>`;
 
   document.documentElement.style.setProperty("--fs", S.fs + "px");
   $("#sel").onchange = function () { goTo(+this.value); };
   $("#pp").onclick = toggle;
   $("#click-toggle").onclick = () => ClickEngine.toggleCurrent();
+  $("#bpm-dn").onclick = () => ClickEngine.adjustBpm(-2);
+  $("#bpm-up").onclick = () => ClickEngine.adjustBpm(2);
+  $("#click-sound").onchange = function () { ClickEngine.setSound(this.value); };
+  $("#click-vol").oninput = function () { ClickEngine.setVolume(this.value); };
+
+  const bpmInput = $("#bpm-input");
+  bpmInput.addEventListener("change", () => ClickEngine.setBpm(bpmInput.value));
+  bpmInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); ClickEngine.setBpm(bpmInput.value); bpmInput.blur(); }
+  });
+
+  let tapTimes = [];
+  $("#tap-btn").addEventListener("click", () => {
+    const now = performance.now();
+    tapTimes = tapTimes.filter((t) => now - t < 2500);
+    tapTimes.push(now);
+    if (tapTimes.length >= 2) {
+      const intervals = [];
+      for (let i = 1; i < tapTimes.length; i++) intervals.push(tapTimes[i] - tapTimes[i - 1]);
+      ClickEngine.setBpm(60000 / (intervals.reduce((a, b) => a + b, 0) / intervals.length));
+    } else {
+      status("Tap again to set BPM…");
+    }
+  });
+
   $("#next").onclick = () => goTo(cur() + 1);
   $("#prev").onclick = () => goTo(cur() - 1);
   $("#sd").onclick = () => spd(-5);
   $("#su").onclick = () => spd(5);
   $("#fd").onclick = () => fsz(-2);
   $("#fu").onclick = () => fsz(2);
-  $("#th").onclick = () => {
-    const d = document.documentElement;
-    d.dataset.theme = d.dataset.theme === "light" ? "dark" : "light";
-  };
-  $("#open-wtune").onclick = toggleWtuneDrawer;
-  $("#add-ug").onclick = openUgModal;
+  $("#th").onclick = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === "light" ? "dark" : "light"; };
   $("#reload-txt").onclick = () => { clr(KEY); loadFromSongsTxt(); };
-  document.querySelectorAll(".del-ug").forEach((btn) => {
-    btn.onclick = () => deleteUgSong(+btn.getAttribute("data-idx"));
+  $("#app").addEventListener("click", (e) => {
+    const pill = e.target.closest(".bpm-pill[data-song-idx]");
+    if (pill) ClickEngine.toggleForSong(+pill.getAttribute("data-song-idx"));
   });
-
-  const appEl = $("#app");
-  appEl.addEventListener("click", (e) => {
-    const bpmPill = e.target.closest(".bpm-pill[data-song-idx]");
-    if (bpmPill) {
-      ClickEngine.toggleForSong(+bpmPill.getAttribute("data-song-idx"));
-      return;
-    }
-    const instBtn = e.target.closest(".inst-btn[data-inst]");
-    if (instBtn) {
-      const nextInst = instBtn.getAttribute("data-inst");
-      setInst(nextInst);
-      syncInstrumentUI(nextInst);
-      if (chordTip.classList.contains("open") && activeTipChord) {
-        renderChordTipContent(activeTipChord, nextInst);
-        positionChordTip(activeTipAnchor, activeTipCoords);
-      }
-      return;
-    }
-    const target = e.target.closest(".body .c[data-chord], .chord-chip[data-chord]");
-    if (!target) return;
-    if (pinnedChordEl === target) { hideChordTip(); return; }
-    pinnedChordEl = target;
-    showChordTip(target.getAttribute("data-chord"), target, e.clientX, e.clientY, getInst());
-  });
-  appEl.addEventListener("mouseover", (e) => {
-    const target = e.target.closest(".body .c[data-chord], .chord-chip[data-chord]");
-    if (!target || pinnedChordEl) return;
-    showChordTip(target.getAttribute("data-chord"), target, e.clientX, e.clientY, getInst());
-  });
-  appEl.addEventListener("mouseout", (e) => {
-    const target = e.target.closest(".body .c[data-chord], .chord-chip[data-chord]");
-    if (!target || pinnedChordEl) return;
-    if (target.contains(e.relatedTarget)) return;
-    hideChordTip();
-  });
-  appEl.addEventListener("focusin", (e) => {
-    const target = e.target.closest(".body .c[data-chord], .chord-chip[data-chord]");
-    if (!target) return;
-    showChordTip(target.getAttribute("data-chord"), target, null, null, getInst());
-  });
-  appEl.addEventListener("focusout", (e) => {
-    if (!e.target.closest(".body .c[data-chord], .chord-chip[data-chord]") || pinnedChordEl) return;
-    hideChordTip();
-  });
-
   window.addEventListener("scroll", () => {
     const i = cur(), sel = $("#sel");
-    if (sel && +sel.value !== i) {
-      sel.value = i;
-      ClickEngine.syncSongBpm(i);
-    }
-    if (pinnedChordEl) hideChordTip();
+    if (sel && +sel.value !== i) { sel.value = i; ClickEngine.syncSongBpm(i); }
   }, { passive: true });
   spd(0);
   ClickEngine.syncSongBpm(0);
   status("Loaded from songs.txt");
 }
-
-document.addEventListener("click", (e) => {
-  if (!e.target.closest(".body .c[data-chord], .chord-chip[data-chord], .inst-btn[data-inst], #chord-tip")) hideChordTip();
-});
 
 function cur() { let r = 0; for (let i = 0; i < S.songs.length; i++) { if (document.getElementById("s" + i).getBoundingClientRect().top <= innerHeight * 0.35) r = i; } return r; }
 function atEnd() { const e = document.getElementById("s" + cur()).querySelector(".end"); return e.getBoundingClientRect().top < innerHeight * 0.8; }
@@ -1057,440 +401,32 @@ function stop(msg) { S.play = false; const p = $("#pp"); if (p) p.textContent = 
 function run() { S.play = true; S.acc = 0; S.last = performance.now(); $("#pp").textContent = "Pause"; requestAnimationFrame(tick); }
 function toggle() {
   if (S.play) { stop("Paused"); return; }
-  if (atEnd()) { const n = cur() + 1; if (n >= S.songs.length) { status("Set complete"); return; } goTo(n); S.hold = performance.now() + 3000; run(); return; }
-  S.hold = 0; run();
+  const idx = cur();
+  const songBpm = (S.songs[idx] && S.songs[idx].bpm) || parseInt($("#bpm-input")?.value, 10) || 120;
+  S.hold = performance.now() + 3000;
+  ClickEngine.start(songBpm);
+  run();
 }
 function tick(t) {
   if (!S.play) return;
-  if (S.hold > t) { status("Starting in " + Math.ceil((S.hold - t) / 1000) + "…"); S.last = t; requestAnimationFrame(tick); return; }
+  if (S.hold > t) { status("Count-in " + Math.ceil((S.hold - t) / 1000) + "…"); S.last = t; requestAnimationFrame(tick); return; }
   const dt = t - S.last; S.last = t; S.acc += S.speed * dt / 1000;
   const n = Math.floor(S.acc); if (n > 0) { scrollBy(0, n); S.acc -= n; }
-  if (atEnd()) { const last = cur() >= S.songs.length - 1; stop(last ? "Set complete" : "End of song. Play for next"); return; }
+  if (atEnd()) { stop("End of song"); return; }
   status("Scrolling"); requestAnimationFrame(tick);
 }
 
 document.addEventListener("keydown", function (e) {
-  if (e.key === "Escape") {
-    hideChordTip();
-    if ($("#wtune-drawer").classList.contains("open")) { closeWtuneDrawer(); return; }
-    if ($("#ug-modal").classList.contains("open")) { closeUgModal(); return; }
+  if (e.target && e.target.id === "bpm-input") {
+    if (e.key === "ArrowUp") { e.preventDefault(); ClickEngine.adjustBpm(1); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); ClickEngine.adjustBpm(-1); }
+    return;
   }
-  if (!S.songs.length || $("#ug-modal").classList.contains("open") || /TEXTAREA|SELECT|INPUT/.test(e.target.tagName)) return;
-  const k = e.key;
-  if (k === " " || k === "Enter") { if (e.target.tagName === "BUTTON" || e.target.classList.contains("c")) return; e.preventDefault(); toggle(); }
-  else if (k === "ArrowRight" || k === "PageDown") { e.preventDefault(); goTo(cur() + 1); }
-  else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); goTo(cur() - 1); }
-  else if (k === "ArrowUp") { e.preventDefault(); spd(5); }
-  else if (k === "ArrowDown") { e.preventDefault(); spd(-5); }
+  if (!S.songs.length || /TEXTAREA|SELECT|INPUT/.test(e.target.tagName)) return;
+  if (e.key === " ") { e.preventDefault(); toggle(); }
+  else if (e.key === "ArrowRight") { e.preventDefault(); goTo(cur() + 1); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); goTo(cur() - 1); }
 });
-
-/* WTune Chromatic Pedal Tuner (v2 with Input Gain / Mic Boost) */
-(function () {
-  const NOTES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
-  const barsEl = document.getElementById("t-bars");
-  for (let i = 0; i < 21; i++) {
-    const d = document.createElement("div");
-    d.className = "bar";
-    barsEl.appendChild(d);
-  }
-  const bars = [...barsEl.children];
-
-  const drawer = document.getElementById("wtune-drawer");
-  const closeBtn = document.getElementById("wtune-close");
-  const noteEl = document.getElementById("t-note");
-  const octaveEl = document.getElementById("t-octave");
-  const centsEl = document.getElementById("t-cents");
-  const lvlEl = document.getElementById("t-lvl");
-  const statusEl = document.getElementById("t-status");
-  const powerBtn = document.getElementById("powerBtn");
-  const flatBtn = document.getElementById("flatBtn");
-  const toneBtn = document.getElementById("toneBtn");
-  const a4Sel = document.getElementById("a4");
-  const gainSlider = document.getElementById("gainSlider");
-  const gainVal = document.getElementById("gainVal");
-  const canvas = document.getElementById("pitchGraph");
-  const gctx = canvas.getContext("2d");
-
-  let ctx = null, stream = null, srcNode = null, gainNode = null, analyser = null, keepAlive = null;
-  let rafId = null, running = false;
-  let flatSemitones = 0;
-  let refOsc = null, refGain = null;
-
-  try {
-    const savedGain = localStorage.getItem("tuner_input_gain");
-    if (savedGain) {
-      const parsed = Math.max(0.5, Math.min(10, parseFloat(savedGain)));
-      if (!Number.isNaN(parsed)) gainSlider.value = parsed.toFixed(1);
-    }
-  } catch (_) {}
-  gainVal.textContent = `${parseFloat(gainSlider.value).toFixed(1)}×`;
-
-  gainSlider.addEventListener("input", () => {
-    const val = parseFloat(gainSlider.value);
-    gainVal.textContent = `${val.toFixed(1)}×`;
-    if (gainNode && ctx) {
-      gainNode.gain.setTargetAtTime(val, ctx.currentTime, 0.02);
-    }
-    try { localStorage.setItem("tuner_input_gain", val.toFixed(1)); } catch (_) {}
-  });
-
-  const pitchWindow = [];
-  let smoothedCents = null, smoothedFreq = null;
-  let lockedNoteName = "--", lockedOctave = "";
-  let candidateNote = null, candidateCount = 0;
-  let lastValidTime = 0, lastFrameTime = 0;
-
-  const HOLD_MS = 550;
-  const HISTORY_LEN = 110;
-  const history = [];
-
-  function setStatus(msg) { statusEl.textContent = msg; }
-
-  function resizeCanvas() {
-    const dpr = Math.max(1, window.devicePixelRatio || 1);
-    const rect = canvas.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    canvas.width = Math.round(rect.width * dpr);
-    canvas.height = Math.round(rect.height * dpr);
-    gctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  window.addEventListener("resize", () => { resizeCanvas(); drawGraph(smoothedCents); });
-
-  function median(arr) {
-    const s = [...arr].sort((a, b) => a - b);
-    return s[Math.floor(s.length / 2)];
-  }
-
-  function colorForCents(c) {
-    const a = Math.abs(c);
-    if (a <= 4) return "#22e584";
-    if (a <= 15) return "#f5b727";
-    return "#ff4d4f";
-  }
-
-  function drawGraph(currentCents) {
-    const rect = canvas.getBoundingClientRect();
-    const w = rect.width, h = rect.height;
-    if (!w || !h) return;
-    gctx.clearRect(0, 0, w, h);
-
-    const cx = w / 2;
-    const mapX = (c) => cx + (Math.max(-50, Math.min(50, c)) / 50) * (w * 0.44);
-
-    const zoneW = (4 / 50) * (w * 0.44);
-    gctx.fillStyle = "rgba(34, 229, 132, 0.08)";
-    gctx.fillRect(cx - zoneW, 0, zoneW * 2, h);
-
-    [-50, -25, 0, 25, 50].forEach((val) => {
-      const x = mapX(val);
-      gctx.beginPath();
-      gctx.moveTo(x, 0);
-      gctx.lineTo(x, h);
-      gctx.strokeStyle = val === 0 ? "rgba(34, 229, 132, 0.45)" : "rgba(154, 164, 178, 0.13)";
-      gctx.lineWidth = val === 0 ? 1.5 : 1;
-      gctx.setLineDash(val === 0 ? [] : [4, 4]);
-      gctx.stroke();
-    });
-    gctx.setLineDash([]);
-
-    gctx.font = "10px ui-sans-serif, system-ui, sans-serif";
-    gctx.fillStyle = "rgba(154, 164, 178, 0.7)";
-    gctx.textAlign = "left";
-    gctx.fillText("♭ -50¢", 8, 13);
-    gctx.textAlign = "right";
-    gctx.fillText("+50¢ ♯", w - 8, 13);
-    gctx.textAlign = "center";
-    gctx.fillStyle = "rgba(34, 229, 132, 0.85)";
-    gctx.fillText("0¢", cx, 13);
-
-    const topY = 28;
-    const spanY = h - topY - 10;
-
-    const pts = [];
-    for (let i = history.length - 1; i >= 0; i--) {
-      const item = history[i];
-      if (item.cents === null) { pts.push(null); continue; }
-      const age = history.length - 1 - i;
-      const y = topY + (age / Math.max(1, HISTORY_LEN - 1)) * spanY;
-      const fade = Math.max(0, 1 - age / HISTORY_LEN);
-      pts.push({ x: mapX(item.cents), y, cents: item.cents, alpha: fade * item.alpha });
-    }
-
-    for (let i = 0; i < pts.length - 1; i++) {
-      const p0 = pts[i], p1 = pts[i + 1];
-      if (!p0 || !p1) continue;
-      const midX = (p0.x + p1.x) / 2, midY = (p0.y + p1.y) / 2;
-      gctx.beginPath();
-      gctx.moveTo(p0.x, p0.y);
-      gctx.quadraticCurveTo(p0.x, p0.y, midX, midY);
-      gctx.strokeStyle = colorForCents(p0.cents);
-      gctx.globalAlpha = p0.alpha * 0.8;
-      gctx.lineWidth = 3.2;
-      gctx.lineCap = "round";
-      gctx.stroke();
-    }
-    gctx.globalAlpha = 1;
-
-    if (currentCents !== null) {
-      const x = mapX(currentCents), col = colorForCents(currentCents);
-      gctx.beginPath(); gctx.arc(x, topY, 12, 0, Math.PI * 2); gctx.fillStyle = col + "33"; gctx.fill();
-      gctx.beginPath(); gctx.arc(x, topY, 6.5, 0, Math.PI * 2); gctx.fillStyle = col; gctx.fill();
-    } else {
-      gctx.beginPath(); gctx.arc(cx, topY, 4.5, 0, Math.PI * 2); gctx.fillStyle = "#2a2f3a"; gctx.fill();
-    }
-  }
-
-  async function openMicStream() {
-    const tries = [
-      { audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 } },
-      { audio: true }
-    ];
-    let lastErr;
-    for (const c of tries) {
-      try { return await navigator.mediaDevices.getUserMedia(c); }
-      catch (e) { lastErr = e; }
-    }
-    throw lastErr;
-  }
-
-  function autoCorrelate(buf, sampleRate) {
-    let rms = 0;
-    for (let i = 0; i < buf.length; i++) rms += buf[i] * buf[i];
-    rms = Math.sqrt(rms / buf.length);
-    lvlEl.style.width = Math.min(100, rms * 900) + "%";
-    if (rms < 0.008) return -1;
-
-    let r1 = 0, r2 = buf.length - 1;
-    const thres = 0.2;
-    for (let i = 0; i < buf.length / 2; i++) { if (Math.abs(buf[i]) < thres) { r1 = i; break; } }
-    for (let i = 1; i < buf.length / 2; i++) { if (Math.abs(buf[buf.length - i]) < thres) { r2 = buf.length - i; break; } }
-    if (r2 <= r1 + 32) return -1;
-
-    const slice = buf.slice(r1, r2);
-    const n = slice.length;
-    const c = new Float32Array(n);
-    for (let i = 0; i < n; i++) {
-      let sum = 0;
-      for (let j = 0; j < n - i; j++) sum += slice[j] * slice[j + i];
-      c[i] = sum;
-    }
-
-    let d = 0;
-    while (d + 1 < n && c[d] > c[d + 1]) d++;
-
-    let maxVal = -1, maxPos = -1;
-    for (let i = d; i < n; i++) { if (c[i] > maxVal) { maxVal = c[i]; maxPos = i; } }
-    if (maxPos <= 0 || maxPos >= n - 1) return -1;
-
-    const x1 = c[maxPos - 1], x2 = c[maxPos], x3 = c[maxPos + 1];
-    const a = (x1 + x3 - 2 * x2) / 2;
-    const b = (x3 - x1) / 2;
-    const t0 = a !== 0 ? maxPos - b / (2 * a) : maxPos;
-
-    const freq = sampleRate / t0;
-    return (freq < 55 || freq > 1400) ? -1 : freq;
-  }
-
-  function updateUI(now, rawFreq) {
-    const dt = lastFrameTime ? Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000)) : 0.016;
-    lastFrameTime = now;
-
-    let activeCents = null, activeAlpha = 1;
-
-    if (rawFreq > 0) {
-      lastValidTime = now;
-      const a4 = Number(a4Sel.value);
-      const shiftedFreq = rawFreq * Math.pow(2, flatSemitones / 12);
-      const midi = 69 + 12 * Math.log2(shiftedFreq / a4);
-      const nearest = Math.round(midi);
-
-      pitchWindow.push(midi);
-      if (pitchWindow.length > 5) pitchWindow.shift();
-      const medMidi = median(pitchWindow);
-      const medNearest = Math.round(medMidi);
-      const medCents = (medMidi - medNearest) * 100;
-      const medNote = NOTES[((medNearest % 12) + 12) % 12];
-      const medOctave = String(Math.floor(medNearest / 12) - 1);
-
-      if (lockedNoteName === "--") {
-        lockedNoteName = medNote; lockedOctave = medOctave;
-        smoothedCents = medCents; smoothedFreq = shiftedFreq;
-      } else if (medNote !== lockedNoteName) {
-        if (candidateNote === medNote) candidateCount++;
-        else { candidateNote = medNote; candidateCount = 1; }
-        if (candidateCount >= 3) {
-          lockedNoteName = medNote; lockedOctave = medOctave;
-          candidateNote = null; candidateCount = 0; smoothedCents = medCents;
-        }
-      } else {
-        candidateNote = null; candidateCount = 0;
-      }
-
-      const tau = 0.14;
-      const alpha = 1 - Math.exp(-dt / tau);
-      if (smoothedCents === null) smoothedCents = medCents;
-      const target = smoothedCents + (medCents - smoothedCents) * alpha;
-      const maxStep = 180 * dt;
-      smoothedCents += Math.max(-maxStep, Math.min(maxStep, target - smoothedCents));
-      smoothedFreq = smoothedFreq === null ? shiftedFreq : smoothedFreq + (shiftedFreq - smoothedFreq) * (1 - Math.exp(-dt / 0.16));
-
-      activeCents = smoothedCents;
-      const col = colorForCents(activeCents);
-      noteEl.textContent = lockedNoteName;
-      noteEl.style.color = col;
-      octaveEl.textContent = lockedOctave;
-      centsEl.textContent = `${smoothedFreq.toFixed(1)} Hz · ${activeCents >= 0 ? "+" : ""}${activeCents.toFixed(0)}¢`;
-
-      const activeIdx = Math.max(0, Math.min(20, Math.round(10 + activeCents / 5)));
-      bars.forEach((b, i) => {
-        b.className = "bar";
-        const dist = Math.abs(i - 10);
-        if (Math.abs(activeCents) <= 4 && dist <= 1 && i === activeIdx) b.classList.add("on", "green");
-        else if (i === activeIdx) b.classList.add("on", Math.abs(activeCents) <= 15 ? "amber" : "red");
-      });
-    } else if (now - lastValidTime > HOLD_MS) {
-      pitchWindow.length = 0; smoothedCents = null; smoothedFreq = null;
-      lockedNoteName = "--"; lockedOctave = ""; candidateNote = null; candidateCount = 0;
-      noteEl.textContent = "--"; noteEl.style.color = "var(--t-text)"; octaveEl.textContent = "";
-      centsEl.textContent = "0.0 Hz · 0¢";
-      bars.forEach((b) => (b.className = "bar"));
-    } else if (smoothedCents !== null) {
-      activeCents = smoothedCents;
-      activeAlpha = Math.max(0, 1 - (now - lastValidTime) / HOLD_MS);
-    }
-
-    history.push({ cents: activeCents, alpha: activeAlpha });
-    if (history.length > HISTORY_LEN) history.shift();
-    drawGraph(activeCents);
-  }
-
-  function loop(now) {
-    if (!running || !analyser) return;
-    const buf = new Float32Array(analyser.fftSize);
-    analyser.getFloatTimeDomainData(buf);
-    updateUI(now, autoCorrelate(buf, ctx.sampleRate));
-    rafId = requestAnimationFrame(loop);
-  }
-
-  async function startTuner() {
-    try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!ctx) ctx = new AudioCtx();
-      if (ctx.state === "suspended") await ctx.resume();
-
-      stream = await openMicStream();
-      srcNode = ctx.createMediaStreamSource(stream);
-      gainNode = ctx.createGain();
-      gainNode.gain.value = parseFloat(gainSlider.value);
-
-      analyser = ctx.createAnalyser();
-      analyser.fftSize = 4096;
-
-      keepAlive = ctx.createGain();
-      keepAlive.gain.value = 0.0001;
-
-      srcNode.connect(gainNode);
-      gainNode.connect(analyser);
-      analyser.connect(keepAlive);
-      keepAlive.connect(ctx.destination);
-
-      running = true;
-      history.length = 0; pitchWindow.length = 0;
-      smoothedCents = null; smoothedFreq = null; lockedNoteName = "--";
-      lastValidTime = 0; lastFrameTime = 0;
-      powerBtn.textContent = "MIC ON — TAP TO STOP";
-      powerBtn.classList.add("active");
-      setStatus(`ctx: ${ctx.state} · ${Math.round(ctx.sampleRate)} Hz`);
-      rafId = requestAnimationFrame(loop);
-    } catch (err) {
-      setStatus(`${err.name || "Error"}: ${err.message || "Mic blocked"}`);
-    }
-  }
-
-  function stopRefTone() {
-    if (refOsc) {
-      refOsc.stop(); refOsc.disconnect(); refOsc = null;
-      refGain.disconnect(); refGain = null;
-      toneBtn.textContent = "Ref Tone: OFF";
-    }
-  }
-
-  function stopTuner() {
-    running = false;
-    if (rafId) cancelAnimationFrame(rafId);
-    if (srcNode) { srcNode.disconnect(); srcNode = null; }
-    if (gainNode) { gainNode.disconnect(); gainNode = null; }
-    if (analyser) { analyser.disconnect(); analyser = null; }
-    if (keepAlive) { keepAlive.disconnect(); keepAlive = null; }
-    if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; }
-    history.length = 0; pitchWindow.length = 0;
-    smoothedCents = null; smoothedFreq = null; lockedNoteName = "--";
-    lvlEl.style.width = "0%";
-    noteEl.textContent = "--"; noteEl.style.color = "var(--t-text)"; octaveEl.textContent = "";
-    centsEl.textContent = "0.0 Hz · 0¢";
-    bars.forEach((b) => (b.className = "bar"));
-    drawGraph(null);
-    powerBtn.textContent = "MIC OFF — TAP TO TUNE";
-    powerBtn.classList.remove("active");
-    setStatus("Stopped");
-  }
-
-  window.openWtuneDrawer = function () {
-    drawer.classList.add("open");
-    document.body.classList.add("wtune-open");
-    requestAnimationFrame(() => { resizeCanvas(); drawGraph(null); });
-  };
-
-  window.closeWtuneDrawer = function () {
-    stopTuner();
-    stopRefTone();
-    drawer.classList.remove("open");
-    document.body.classList.remove("wtune-open");
-  };
-
-  window.toggleWtuneDrawer = function () {
-    if (drawer.classList.contains("open")) window.closeWtuneDrawer();
-    else window.openWtuneDrawer();
-  };
-
-  closeBtn.addEventListener("click", window.closeWtuneDrawer);
-  powerBtn.addEventListener("click", () => (running ? stopTuner() : startTuner()));
-
-  flatBtn.addEventListener("click", () => {
-    flatSemitones = (flatSemitones + 1) % 5;
-    flatBtn.textContent = flatSemitones ? `Pitch Shift: ${flatSemitones}♭` : "Pitch Shift: 0♭";
-  });
-
-  a4Sel.addEventListener("change", () => {
-    if (refOsc && ctx) {
-      refOsc.frequency.setValueAtTime(Number(a4Sel.value), ctx.currentTime);
-      toneBtn.textContent = `Ref Tone: ${a4Sel.value}Hz`;
-    }
-  });
-
-  toneBtn.addEventListener("click", async () => {
-    if (!ctx) {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      ctx = new AudioCtx();
-    }
-    if (ctx.state === "suspended") await ctx.resume();
-    if (refOsc) { stopRefTone(); return; }
-    refOsc = ctx.createOscillator();
-    refGain = ctx.createGain();
-    refOsc.frequency.value = Number(a4Sel.value);
-    refGain.gain.value = 0.08;
-    refOsc.connect(refGain);
-    refGain.connect(ctx.destination);
-    refOsc.start();
-    toneBtn.textContent = `Ref Tone: ${a4Sel.value}Hz`;
-  });
-
-  document.addEventListener("visibilitychange", async () => {
-    if (!document.hidden && running && ctx && ctx.state === "suspended") {
-      await ctx.resume();
-    }
-  });
-})();
 
 function hydrateFromText(text) {
   const parsed = parseSongsTxt(text);
@@ -1499,38 +435,23 @@ function hydrateFromText(text) {
   if (saved) {
     try {
       const local = JSON.parse(saved);
-      for (const ls of local) {
-        if (ls.addedViaUg && !parsed.songs.some((rs) => norm(rs.title) === norm(ls.title))) {
-          parsed.songs.push(ls);
-        }
+      const localByTitle = new Map(local.map((ls) => [norm(ls.title), ls]));
+      for (const rs of parsed.songs) {
+        const match = localByTitle.get(norm(rs.title));
+        if (match && typeof match.bpm === "number") rs.bpm = match.bpm;
       }
     } catch (e) {}
   }
   start(parsed.songs, "");
-  resolveSongsTxtUgLinks(parsed);
-}
-
-function renderErrorScreen(message) {
-  $("#app").innerHTML =
-    `<div id="imp"><h1>Could not load songs.txt</h1>`
-    + `<p style="color:var(--danger)">${esc(message)}</p>`
-    + `<p>Serve over HTTP (e.g. <code>python3 -m http.server 8000</code>) with <code>songs.txt</code> beside <code>index.html</code>, or pick a local <code>songs.txt</code> file below:</p>`
-    + `<p><input type="file" id="txt-file" accept=".txt,text/plain"></p></div>`;
-  $("#txt-file").onchange = async function () {
-    const file = this.files && this.files[0];
-    if (!file) return;
-    try { hydrateFromText(await file.text()); }
-    catch (err) { renderErrorScreen(err.message); }
-  };
 }
 
 async function loadFromSongsTxt() {
   try {
     const res = await fetch(SONGS_URL, { cache: "no-store" });
-    if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${SONGS_URL}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     hydrateFromText(await res.text());
   } catch (err) {
-    renderErrorScreen(err.message || "Fetch failed");
+    $("#app").innerHTML = `<div style="padding:24px">Could not load songs.txt: ${esc(err.message)}</div>`;
   }
 }
 
