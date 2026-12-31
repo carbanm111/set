@@ -68,7 +68,7 @@ ________________
 
 
 GodLovesUgly
-Cue:(E, 4/4, bluesy hip hop, slowish, don’t let me speed, come in after 1 measure)
+Cue:(E, 4/4, bluesy hip hop, slowish, don’t let me speed, come in after 1 measure) Tempo: 91
 I wear my scars like the rings on a pimp
 I live life like the captain of a sinking ship
 The one thing that I can guarantee
@@ -134,16 +134,17 @@ Go to sleep my little time bomb
 
 Chorus/Outro
 
-
+________________
 Always coming back home
-(4/4, bluesy hip hop,drums start 1 measure)
+Cue:(4/4, bluesy hip hop,drums start 1 measure)Tempo: 90
 YOU KNOW THIS.
+________________
 Lucy
-(punkish, faster(come in after measure)
+Cue:(punkish, faster(come in after measure)Tempo: 90
 YOU KNOW THIS.
 ________________
 Another innocent girl
-Cue:(Punkish scramble, come in same time)
+Cue:(Punkish scramble, come in same time)Tempo: 159
 Intro: A-E/G#-D-- x2
  
  
@@ -294,7 +295,7 @@ I'm wrong but everyone
 gets bored once in a while
 ________________
 Linoleum (Nofx)
-Cue:(4/4, punk, faster)
+Cue:(4/4, punk, faster)Tempo: 197
 [Verse 1]
 E                                  G#
 Possesions never meant anything to me
@@ -350,7 +351,7 @@ That's me inside your hhhhhhhhhheeeeeeeeaaaaaaadddddd
 That's me inside your head
 ________________
 HURT (J Cash)
-Cue:slowish, come in at verse
+Cue:slowish, come in at verse Tempo: 91
 [Verse 1]
 Am   C       D     Am       C      D       Am
    I hurt myself today   to see if I still feel
@@ -410,7 +411,7 @@ Ice ice baby?
 Cue:(on ‘stop’)
 ________________
 Heavy foot(Mon Rovia)
-Cue:(4/4, folk, ambient(same time)
+Cue:(4/4, folk, ambient(same time) Tempo: 150
 
 
 B                F#           E
@@ -495,7 +496,7 @@ No they're never gonna keep us all down
 No they're never gonna keep us all down
 ________________
 Sleep when I’m dead 
-Cue:(4/4, punkish/folkish)
+Cue:(4/4, punkish/folkish) Tempo: 130
 
 F
 I've got a feeling that I'm gonna be depressed
@@ -563,7 +564,7 @@ N.C. (Drums)
 
 ________________
 For what its worth 
-Cue:(same time)
+Cue:(same time) Tempo: 99
 E                           A
 There's somethin' happenin' here.
         E                A
@@ -651,7 +652,7 @@ Everybody look what's goin'.
 ________________
 
 Help your friends get sober
-Cue: folk/punk, slowish
+Cue: folk/punk, slowish Tempo:150
 CAPO 1
 [Verse 1]
 C
@@ -740,8 +741,9 @@ Am
 "Where do I go now the party's over?"
  
 Fuck
+________________
 Space oddity 
-Cue:(after first two chord swells)
+Cue:(after first two chord swells) Tempo: 136
 | Fmaj7 | Em   | Fmaj7 | Em   |
 | Fmaj7 | Em   | Fmaj7 | Em   |
  [Pre-Verse]
@@ -821,7 +823,7 @@ Planet Earth is blue and there's nothing I can do
 
 ________________
 On the radio
-Cue:(after ‘bum ba dum ba dum)
+Cue:(after ‘bum ba dum ba dum) Tempo: 103
 
 
 [Intro]
@@ -1086,7 +1088,7 @@ dreams underground
 
 ________________
 Have you ever seen the rain
-Cue:(you pick) 
+Cue:(you pick) Tempo: 116
 
 
 Am    F/C    C    G    C
@@ -1261,8 +1263,9 @@ G Bm Am C Bm Am D7/F#
  
 [Outro]
 G Bm Am C Bm Am D7/F# 
+________________
 Life’s been good
-Cue:(same time)
+Cue:(same time) Tempo: 99
 
 
 F C F  F C F
@@ -1341,7 +1344,7 @@ Life's been good to me so far...
 
 ________________
 No children
-Cue:(after first verse)
+Cue:(after first verse) Tempo:85
 Capo on 1st fret
  
 [Intro]
@@ -1437,7 +1440,7 @@ F
 
 ________________
 Irrationality of rationality 
-Cue:(same time, punkish, slowish)
+Cue:(same time, punkish, slowish) Tempo: 106
 
 
 [Intro]
@@ -1507,7 +1510,7 @@ The paper read she suffered from dementia.
 G F G   Am Am
 ________________
 Ohio 
-Cue:(after first guitar thing)
+Cue:(after first guitar thing) Tempo: 79
 
 
 [Chords]
@@ -1589,8 +1592,8 @@ Dm             F  C
   Four dead in Ohio
 
 ________________
-Is this thing cursed
-Cue: (same time)
+Is this thing cursed 
+Cue: (same time) Tempo: 159
 
 
 [Intro]
@@ -1703,7 +1706,7 @@ And it's all I have to drink
 Is this thing cursed?
 ________________
 I’ll follow you into the dark 
-Cue:(same time)
+Cue:(same time) Tempo: 80
 [Intro]
 Am  C  F  C  G/B
 Am  C  G
@@ -1797,7 +1800,7 @@ Then I'll follow you into the d
 
 ________________
 Bad Moon Rising
-Cue:(after first two chord double stops with vocals)
+Cue:(after first two chord double stops with vocals) Tempo: 90
 
 | D   | A G | D   | D   |
  
@@ -1871,7 +1874,7 @@ There's a bad moon on the rise
 
 ________________
 Wrapped up in you
-Cue:(same time)
+Cue:(same time) Tempo: 103
 
 
 [Verse 1]
@@ -1958,7 +1961,7 @@ Every now and then when the world that we're livin' in's crazy
 Wrapped up in you
 ________________
 The metro
-Cue:(after first bass run)
+Cue:(after first bass run) Tempo: 84
 
 
 [Verse 1]
@@ -2289,7 +2292,7 @@ Bm  Em  A A/C# D  (x2)
 
 ________________
 Fall back down?
-Cue: (second word(worry), together)
+Cue: (second word(worry), together) Tempo: 104
 
 
 With the Bass line (x2)

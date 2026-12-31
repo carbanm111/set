@@ -28,7 +28,10 @@ button:disabled{opacity:0.55;cursor:wait}
 .ug-ref{font-size:13px;color:var(--dim);text-decoration:underline;padding:6px 8px}
 .del-ug{font-size:13px;min-width:0;height:32px;padding:0 10px;border-radius:6px;color:var(--danger);border-color:var(--danger);background:transparent}
 .del-ug:hover{background:var(--danger);color:var(--bg)}
-.cue{display:inline-block;background:var(--cuebg);color:var(--cue);padding:8px 12px;border-radius:6px;font-size:clamp(16px,3vw,22px);margin-bottom:14px}
+.cue-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.cue{display:inline-block;background:var(--cuebg);color:var(--cue);padding:8px 12px;border-radius:6px;font-size:clamp(16px,3vw,22px)}
+.bpm-pill{display:inline-flex;align-items:center;gap:6px;height:36px;min-width:0;padding:0 12px;border-radius:999px;font-size:13px;font-weight:700;font-family:"JetBrains Mono",monospace;background:var(--panel);color:var(--ch);border:1px solid var(--ch)}
+.bpm-pill.active{background:var(--ch);color:var(--bg)}
 
 /* Chord Strip at Top of Chart (Full Pop-Open Size) */
 .chord-strip-wrap{margin:0 0 18px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
@@ -64,6 +67,12 @@ button:disabled{opacity:0.55;cursor:wait}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--panel);border-top:1px solid var(--line);display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));transition:right 180ms ease}
 body.wtune-open .bar{right:var(--drawer-w)}
 .bar span{min-width:42px;text-align:center;font-size:14px;color:var(--dim)}
+.click-btn{font-size:13px;font-weight:700;min-width:0;height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--tx)}
+.click-btn.active{background:var(--ch);color:var(--bg);border-color:var(--ch)}
+.beat-leds{display:inline-flex;align-items:center;gap:4px;padding:0 2px}
+.beat-led{width:10px;height:10px;border-radius:999px;background:var(--line);border:1px solid var(--dim);transition:transform 60ms ease,background 60ms ease}
+.beat-led.on{transform:scale(1.25);background:var(--ch);border-color:var(--ch)}
+.beat-led.accent.on{background:var(--cue);border-color:var(--cue)}
 #imp{max-width:700px;margin:0 auto;padding:24px 16px}
 #imp textarea{width:100%;height:260px;font:14px "JetBrains Mono",monospace;background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:10px}
 #imp p{line-height:1.5}
@@ -186,7 +195,7 @@ input[type="range"]#gainSlider::-moz-range-thumb{
     <input type="text" id="ug-title" placeholder="Auto-detected from URL">
 
     <label for="ug-cue">Cue / Tempo Note (optional)</label>
-    <input type="text" id="ug-cue" placeholder="e.g., 4/4, punkish, come in after 1 measure">
+    <input type="text" id="ug-cue" placeholder="e.g., 4/4, Tempo: 128, come in after 1 measure">
 
     <div id="ug-err" class="ug-err"></div>
 
@@ -258,9 +267,149 @@ const DIVIDER_RE = /^[ \t]*_{4,}[ \t]*$/gm;
 const UG_RE = /^https?:\/\/(?:tabs\.)?ultimate-guitar\.com\/tab\/[^\s]+$/i;
 const CH = /^\(?(N\.C\.?|[A-G][#b]?(maj|min|dim|aug|sus|m|M)?\d*(add\d+)?(\/[A-G][#b]?\d*)?|x\d+|\||%)\)?$/;
 const CHORD_TOKEN_RE = /(\(?[A-G][#b]?(?:maj|min|dim|aug|sus|m|M)?\d*(?:add\d+)?(?:\/[A-G][#b]?\d*)?\)?)/g;
+const TEMPO_RE = /\btempo:\s*(\d{2,3}(?:\.\d+)?)\b/i;
 
 const $ = (s) => document.querySelector(s);
 const S = { songs: [], play: false, speed: 40, fs: 20, hold: 0, acc: 0, last: 0 };
+
+function parseTempoBpm(cue) {
+  const m = String(cue || "").match(TEMPO_RE);
+  if (!m) return null;
+  const bpm = parseFloat(m[1]);
+  return (bpm >= 30 && bpm <= 300) ? bpm : null;
+}
+
+/* 4/4 Metronome / Click Track Engine (dedicated AudioContext so WTune mic stays clean) */
+const ClickEngine = (function () {
+  let ctx = null;
+  let timerId = null;
+  let nextNoteTime = 0;
+  let beat = 0; // 0..3 (4/4)
+  let bpm = null;
+  let running = false;
+  let ledTimeout = null;
+
+  const LOOKAHEAD_MS = 25;
+  const SCHEDULE_AHEAD_SEC = 0.1;
+
+  function setBeatLed(beatIdx) {
+    const leds = document.querySelectorAll(".beat-led");
+    leds.forEach((el, idx) => el.classList.toggle("on", idx === beatIdx));
+    clearTimeout(ledTimeout);
+    ledTimeout = setTimeout(() => {
+      document.querySelectorAll(".beat-led").forEach((el) => el.classList.remove("on"));
+    }, 110);
+  }
+
+  function scheduleClick(beatIdx, time) {
+    if (!ctx) return;
+    const isDownbeat = beatIdx === 0;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(isDownbeat ? 1320 : 880, time);
+
+    gain.gain.setValueAtTime(0.0001, time);
+    gain.gain.exponentialRampToValueAtTime(isDownbeat ? 0.28 : 0.16, time + 0.003);
+    gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.065);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(time);
+    osc.stop(time + 0.075);
+
+    const delayMs = Math.max(0, (time - ctx.currentTime) * 1000);
+    setTimeout(() => {
+      if (running) setBeatLed(beatIdx);
+    }, delayMs);
+  }
+
+  function scheduler() {
+    if (!running || !ctx || !bpm) return;
+    const secPerBeat = 60 / bpm;
+    while (nextNoteTime < ctx.currentTime + SCHEDULE_AHEAD_SEC) {
+      scheduleClick(beat, nextNoteTime);
+      nextNoteTime += secPerBeat;
+      beat = (beat + 1) % 4;
+    }
+  }
+
+  function syncButtons() {
+    const btn = $("#click-toggle");
+    if (btn) {
+      btn.classList.toggle("active", running);
+      btn.textContent = running ? `Click 4/4: ${bpm} ON` : (bpm ? `Click 4/4: ${bpm}` : "Click 4/4: —");
+    }
+    const curIdx = S.songs.length ? cur() : -1;
+    document.querySelectorAll(".bpm-pill").forEach((pill) => {
+      const idx = +pill.getAttribute("data-song-idx");
+      pill.classList.toggle("active", running && idx === curIdx);
+    });
+  }
+
+  async function start(targetBpm) {
+    const resolved = targetBpm || (S.songs[cur()] && S.songs[cur()].bpm) || null;
+    if (!resolved) {
+      status("No Tempo: BPM in Cue:");
+      return false;
+    }
+    bpm = resolved;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!ctx) ctx = new AudioCtx();
+    if (ctx.state === "suspended") await ctx.resume();
+
+    stop(false);
+    running = true;
+    beat = 0;
+    nextNoteTime = ctx.currentTime + 0.03;
+    scheduler();
+    timerId = setInterval(scheduler, LOOKAHEAD_MS);
+    syncButtons();
+    status(`Click 4/4 @ ${bpm} BPM`);
+    return true;
+  }
+
+  function stop(updateStatus = true) {
+    running = false;
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    clearTimeout(ledTimeout);
+    document.querySelectorAll(".beat-led").forEach((el) => el.classList.remove("on"));
+    syncButtons();
+    if (updateStatus && S.songs.length) status("Click off");
+  }
+
+  async function toggleForSong(songIdx) {
+    const song = S.songs[songIdx];
+    const songBpm = song && song.bpm;
+    if (!songBpm) {
+      status("No Tempo: BPM in Cue:");
+      return;
+    }
+    if (running && bpm === songBpm) {
+      stop();
+    } else {
+      await start(songBpm);
+    }
+  }
+
+  async function toggleCurrent() {
+    if (running) {
+      stop();
+      return;
+    }
+    const idx = S.songs.length ? cur() : 0;
+    await start(S.songs[idx] && S.songs[idx].bpm);
+  }
+
+  function syncSongBpm(songIdx) {
+    const song = S.songs[songIdx];
+    bpm = song ? song.bpm : null;
+    if (running && !bpm) stop();
+    else syncButtons();
+  }
+
+  return { start, stop, toggleForSong, toggleCurrent, syncSongBpm, isRunning: () => running };
+})();
 
 /* Chord Engines: Ukulele (g-C-E-A) & Guitar (E-A-D-G-B-E), -1 = mute, 0 = open */
 const UKE_CHORDS = {
@@ -438,7 +587,8 @@ function parseSongsTxt(raw) {
     while (contentLines.length && !contentLines[0].trim()) contentLines.shift();
     while (contentLines.length && !contentLines[contentLines.length - 1].trim()) contentLines.pop();
 
-    songs.push({ title, cue, lines: contentLines, ugUrl, hasUg: !!ugUrl });
+    const bpm = parseTempoBpm(cue);
+    songs.push({ title, cue, bpm, lines: contentLines, ugUrl, hasUg: !!ugUrl });
   }
 
   return { songs, extraUgUrls };
@@ -545,7 +695,10 @@ async function resolveSongsTxtUgLinks(parsed) {
       try {
         const fetched = await fetchUgTab(songs[i].ugUrl);
         songs[i].lines = fetched.lines;
-        if (!songs[i].cue && fetched.cue) songs[i].cue = fetched.cue;
+        if (!songs[i].cue && fetched.cue) {
+          songs[i].cue = fetched.cue;
+          songs[i].bpm = parseTempoBpm(fetched.cue);
+        }
         updated = true;
       } catch (e) {}
     }
@@ -560,12 +713,13 @@ async function resolveSongsTxtUgLinks(parsed) {
       const title = f.title
         ? (f.artist ? `${f.title} (${f.artist})` : f.title)
         : (info?.title ? (info.artist ? `${info.title} (${info.artist})` : info.title) : "UG Song");
-      songs.push({ title, cue: f.cue || "", lines: f.lines, ugUrl: u, addedViaUg: true, hasUg: true });
+      const cue = f.cue || "";
+      songs.push({ title, cue, bpm: parseTempoBpm(cue), lines: f.lines, ugUrl: u, addedViaUg: true, hasUg: true });
       updated = true;
     } catch (e) {
       if (info?.title) {
         const fallbackTitle = info.artist ? `${info.title} (${info.artist})` : info.title;
-        songs.push({ title: fallbackTitle, cue: "", lines: [], ugUrl: u, addedViaUg: true, hasUg: true });
+        songs.push({ title: fallbackTitle, cue: "", bpm: null, lines: [], ugUrl: u, addedViaUg: true, hasUg: true });
         updated = true;
       }
     }
@@ -654,17 +808,20 @@ $("#ug-save").onclick = async function () {
 
   const title = $("#ug-title").value.trim() || (fetched.title ? (fetched.artist ? `${fetched.title} (${fetched.artist})` : fetched.title) : "UG Song");
   const cue = $("#ug-cue").value.trim() || fetched.cue || "";
+  const bpm = parseTempoBpm(cue);
   const target = $("#ug-target").value;
   let jumpIdx = 0;
 
   if (target === "__new__") {
-    S.songs.push({ title, cue, lines: fetched.lines, ugUrl: url, addedViaUg: true, hasUg: true });
+    S.songs.push({ title, cue, bpm, lines: fetched.lines, ugUrl: url, addedViaUg: true, hasUg: true });
     jumpIdx = S.songs.length - 1;
   } else {
     jumpIdx = +target;
+    const mergedCue = cue || S.songs[jumpIdx].cue;
     S.songs[jumpIdx] = {
       title,
-      cue: cue || S.songs[jumpIdx].cue,
+      cue: mergedCue,
+      bpm: parseTempoBpm(mergedCue),
       lines: fetched.lines,
       ugUrl: url || S.songs[jumpIdx].ugUrl,
       addedViaUg: S.songs[jumpIdx].addedViaUg || false,
@@ -757,13 +914,13 @@ function syncInstrumentUI(inst) {
 }
 
 function start(songs, warn) {
-  S.songs = songs;
+  S.songs = songs.map((s) => ({ ...s, bpm: s.bpm != null ? s.bpm : parseTempoBpm(s.cue) }));
   S.speed = +ld("speed") || 40;
   S.fs = +ld("fs") || 20;
   const inst = getInst();
 
-  const opts = songs.map((s, i) => `<option value="${i}">${i + 1}. ${esc(s.title)}</option>`).join("");
-  const secs = songs.map((s, i) => {
+  const opts = S.songs.map((s, i) => `<option value="${i}">${i + 1}. ${esc(s.title)}</option>`).join("");
+  const secs = S.songs.map((s, i) => {
     const body = s.lines && s.lines.length ? s.lines.map(lineHtml).join("") : "";
     const chords = extractSongChords(s.lines);
     const stripHtml = chords.length
@@ -783,8 +940,14 @@ function start(songs, warn) {
       const delLabel = s.addedViaUg ? "Delete" : "Clear UG";
       ugControls = `<div class="ug-actions-inline">${linkHtml}<button type="button" class="del-ug" data-idx="${i}">${delLabel}</button></div>`;
     }
+    const cueRow = (s.cue || s.bpm)
+      ? `<div class="cue-row">`
+        + (s.cue ? `<div class="cue">${esc(s.cue)}</div>` : "")
+        + (s.bpm ? `<button type="button" class="bpm-pill" data-song-idx="${i}" title="Toggle 4/4 click at ${s.bpm} BPM">♪ ${s.bpm} BPM</button>` : "")
+        + `</div>`
+      : "";
     return `<section class="song" id="s${i}"><div class="song-head"><h2>${esc(s.title)}</h2>${ugControls}</div>`
-      + (s.cue ? `<div class="cue">${esc(s.cue)}</div>` : "")
+      + cueRow
       + stripHtml
       + (body ? `<div class="body">${body}</div>` : `<div class="know">${i < 6 ? "You know this." : "—"}</div>`)
       + `<div class="end"></div></section>`;
@@ -795,6 +958,8 @@ function start(songs, warn) {
     + (warn ? `<p style="padding:8px 16px;color:var(--ch)">${esc(warn)}</p>` : "")
     + secs
     + `<div class="bar"><button id="prev" aria-label="Previous song">⏮</button><button id="pp" class="go">Play</button><button id="next" aria-label="Next song">⏭</button>`
+    + `<button id="click-toggle" class="click-btn" type="button">Click 4/4: —</button>`
+    + `<div class="beat-leds" aria-hidden="true"><span class="beat-led accent"></span><span class="beat-led"></span><span class="beat-led"></span><span class="beat-led"></span></div>`
     + `<button id="sd" aria-label="Slower">−</button><span id="sp"></span><button id="su" aria-label="Faster">+</button>`
     + `<button id="fd" aria-label="Smaller text">A−</button><button id="fu" aria-label="Larger text">A+</button><button id="th" aria-label="Toggle light or dark">◐</button>`
     + `<button class="link" id="open-wtune">WTune</button><button class="link" id="add-ug">+ UG Link</button><button class="link" id="reload-txt">Reload txt</button></div>`;
@@ -802,6 +967,7 @@ function start(songs, warn) {
   document.documentElement.style.setProperty("--fs", S.fs + "px");
   $("#sel").onchange = function () { goTo(+this.value); };
   $("#pp").onclick = toggle;
+  $("#click-toggle").onclick = () => ClickEngine.toggleCurrent();
   $("#next").onclick = () => goTo(cur() + 1);
   $("#prev").onclick = () => goTo(cur() - 1);
   $("#sd").onclick = () => spd(-5);
@@ -821,6 +987,11 @@ function start(songs, warn) {
 
   const appEl = $("#app");
   appEl.addEventListener("click", (e) => {
+    const bpmPill = e.target.closest(".bpm-pill[data-song-idx]");
+    if (bpmPill) {
+      ClickEngine.toggleForSong(+bpmPill.getAttribute("data-song-idx"));
+      return;
+    }
     const instBtn = e.target.closest(".inst-btn[data-inst]");
     if (instBtn) {
       const nextInst = instBtn.getAttribute("data-inst");
@@ -861,10 +1032,14 @@ function start(songs, warn) {
 
   window.addEventListener("scroll", () => {
     const i = cur(), sel = $("#sel");
-    if (sel && +sel.value !== i) sel.value = i;
+    if (sel && +sel.value !== i) {
+      sel.value = i;
+      ClickEngine.syncSongBpm(i);
+    }
     if (pinnedChordEl) hideChordTip();
   }, { passive: true });
   spd(0);
+  ClickEngine.syncSongBpm(0);
   status("Loaded from songs.txt");
 }
 
@@ -877,7 +1052,7 @@ function atEnd() { const e = document.getElementById("s" + cur()).querySelector(
 function status(t) { const s = $("#status"); if (s) s.textContent = t; }
 function spd(d) { S.speed = Math.max(5, Math.min(200, S.speed + d)); sv("speed", S.speed); $("#sp").textContent = S.speed; }
 function fsz(d) { S.fs = Math.max(12, Math.min(48, S.fs + d)); sv("fs", S.fs); document.documentElement.style.setProperty("--fs", S.fs + "px"); }
-function goTo(i) { if (i < 0 || i >= S.songs.length) return; const el = document.getElementById("s" + i); scrollTo(0, el.getBoundingClientRect().top + scrollY - 64); $("#sel").value = i; }
+function goTo(i) { if (i < 0 || i >= S.songs.length) return; const el = document.getElementById("s" + i); scrollTo(0, el.getBoundingClientRect().top + scrollY - 64); $("#sel").value = i; ClickEngine.syncSongBpm(i); }
 function stop(msg) { S.play = false; const p = $("#pp"); if (p) p.textContent = "Play"; if (msg) status(msg); }
 function run() { S.play = true; S.acc = 0; S.last = performance.now(); $("#pp").textContent = "Pause"; requestAnimationFrame(tick); }
 function toggle() {
